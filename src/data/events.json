@@ -41,5 +41,17 @@
     "location": "Hope Community Church",
     "address": "312 3rd St, Elyria, OH 44035",
     "directionsUrl": "https://maps.google.com/?q=312+3rd+St,+Elyria,+OH+44035"
+  },
+  {
+    "slug": "hi",
+    "title": "h",
+    "dateTime": "2026-12-09",
+    "startTime": "g",
+    "time": "h",
+    "description": "g",
+    "image": "/images/hope-elyria-building-front-1.jpg",
+    "imageShape": "wide",
+    "imageAlt": "gh",
+    "registrationLabel": "Register here"
   }
 ]
