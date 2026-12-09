@@ -7,7 +7,10 @@ content:
     label: Events
     type: file
     path: src/data/events.json
-    list: true
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{title}"
     fields:
       - name: title
         label: Event name
@@ -67,7 +70,10 @@ content:
     label: Staff
     type: file
     path: src/data/staff.json
-    list: true
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{name}"
     fields:
       - name: name
         label: Full name
@@ -84,9 +90,6 @@ content:
         label: Portrait (optional)
         type: image
         description: Leave blank to use a person icon.
-      - name: imageAlt
-        label: Portrait description (optional)
-        type: string
       - name: email
         label: Public email (optional)
         type: string

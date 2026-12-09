@@ -248,7 +248,7 @@ export function StaffProfileCard({ profile, officeEmail }) {
           src={image}
           width="720"
           height="540"
-          alt={profile.imageAlt || `Photo of ${profile.name}`}
+          alt={`Photo of ${profile.name}`}
           loading="lazy"
         />
       ) : (
