@@ -1,6 +1,6 @@
 import { allPages, pageContent } from "../pages/content.js";
 import { churchOfficeEmail, churchOfficePhone, churchOfficeTel } from "../data/contact.js";
-import { eventDateLabel, eventStatus } from "../data/events.js";
+import { eventDateLabel, eventSlug, eventStatus, eventTimeLabel } from "../data/events.js";
 
 export function SectionHeading({ eyebrow, title, copy = "", className = "", titleId = "" }) {
   const classes = ["hope-section-heading", className].filter(Boolean).join(" ");
@@ -289,10 +289,7 @@ const eventImageShapes = {
 };
 
 function eventImageLayout(event) {
-  if (event.imageShape && eventImageShapes[event.imageShape]) {
-    return eventImageShapes[event.imageShape];
-  }
-  return { width: event.imageWidth || 16, height: event.imageHeight || 9 };
+  return eventImageShapes[event.imageShape] || eventImageShapes.wide;
 }
 
 function eventImageSource(image) {
@@ -316,7 +313,7 @@ export function EventCard({ event }) {
     <article className="hope-event-card hope-panel">
       <a
         className="hope-event-card-link"
-        href={`/pages/event-detail.html?event=${encodeURIComponent(event.slug)}`}
+        href={`/pages/event-detail.html?event=${encodeURIComponent(eventSlug(event))}`}
       >
         <span className="hope-event-image-frame">
           <img
@@ -324,7 +321,7 @@ export function EventCard({ event }) {
             src={eventImageSource(event.image)}
             width={width}
             height={height}
-            alt={event.imageAlt}
+            alt={event.imageAlt || ""}
             loading="lazy"
           />
         </span>
@@ -332,9 +329,9 @@ export function EventCard({ event }) {
           <span className="hope-event-status">{eventStatus(event)}</span>
           <h3>{event.title}</h3>
           <p>
-            <time dateTime={event.dateTime}>{eventDateLabel(event.dateTime)}</time>
+            <time dateTime={event.startsAt.slice(0, 10)}>{eventDateLabel(event)}</time>
             <br />
-            {event.time}
+            {eventTimeLabel(event)}
           </p>
           <span className="hope-event-more">
             View event details <span aria-hidden="true">↗</span>
@@ -345,15 +342,13 @@ export function EventCard({ event }) {
   );
 }
 
-export function EventDetailCard({
-  event,
-  eventsHref,
-  officeEmail,
-  dateLabel = eventDateLabel(event.dateTime),
-  status = eventStatus(event),
-}) {
+export function EventDetailCard({ event, eventsHref, officeEmail }) {
   const { width, height } = eventImageLayout(event);
   const square = width / height >= 0.9 && width / height <= 1.1;
+  const venue = [event.location, event.address].filter(Boolean).join(", ");
+  const directionsUrl = event.address
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue)}`
+    : "";
   return (
     <>
       <a className="hope-event-back" href={eventsHref}>
@@ -370,56 +365,48 @@ export function EventDetailCard({
             src={eventImageSource(event.image)}
             width={width}
             height={height}
-            alt={event.imageAlt}
+            alt={event.imageAlt || ""}
             fetchPriority="high"
           />
         </figure>
         <div className="hope-event-detail-copy">
-          <p className="hope-event-status">{status}</p>
+          <p className="hope-event-status">{eventStatus(event)}</p>
           <h1>{event.title}</h1>
           <p className="hope-event-detail-description">{event.description}</p>
           <dl className="hope-event-detail-facts">
             <div>
               <dt>Date</dt>
               <dd>
-                <time dateTime={event.dateTime}>{dateLabel}</time>
+                <time dateTime={event.startsAt.slice(0, 10)}>{eventDateLabel(event)}</time>
               </dd>
             </div>
             <div>
               <dt>Time</dt>
-              <dd>{event.time}</dd>
+              <dd>{eventTimeLabel(event)}</dd>
             </div>
-            {event.location ? (
+            {venue ? (
               <div>
                 <dt>Location</dt>
                 <dd>
-                  {event.directionsUrl ? (
+                  {directionsUrl ? (
                     <a
                       className="hope-event-location-link"
-                      href={event.directionsUrl}
+                      href={directionsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Get directions to ${[event.location, event.address].filter(Boolean).join(", ")}`}
+                      aria-label={`Get directions to ${venue}`}
                     >
                       {event.location}
                       {event.address ? (
                         <>
-                          <br />
+                          {event.location ? <br /> : null}
                           <span>{event.address}</span>
                         </>
                       ) : null}{" "}
                       <span aria-hidden="true">↗</span>
                     </a>
                   ) : (
-                    <>
-                      {event.location}
-                      {event.address ? (
-                        <>
-                          <br />
-                          <span>{event.address}</span>
-                        </>
-                      ) : null}
-                    </>
+                    event.location
                   )}
                 </dd>
               </div>
@@ -433,7 +420,7 @@ export function EventDetailCard({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {event.registrationLabel || "Register here"} <span aria-hidden="true">↗</span>
+                Register here <span aria-hidden="true">↗</span>
               </a>
             ) : null}
             <div className="hope-event-contact">

@@ -9,72 +9,49 @@ content:
     path: src/data/events.json
     list: true
     fields:
-      - name: slug
-        label: Event URL name
-        type: string
-        required: true
-        pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
-        description: Lowercase words separated by hyphens, such as summer-picnic.
       - name: title
         label: Event name
         type: string
         required: true
-      - name: dateTime
-        label: Event date
+      - name: startsAt
+        label: Start date and time (Eastern)
         type: date
+        required: true
+        default: ""
         options:
-          format: yyyy-MM-dd
-        required: true
-      - name: startTime
-        label: Start time for event sorting
-        type: string
-        description: Use 24-hour time, such as 17:30. This keeps events in time order.
-      - name: time
-        label: Time shown on the website
-        type: string
-        required: true
-        description: "Example: 5:30–6:30 PM."
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm"
+      - name: endsAt
+        label: End date and time (Eastern, optional)
+        type: date
+        default: ""
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm"
       - name: description
         label: Short event description
         type: text
         required: true
       - name: image
-        label: Event poster or photo
+        label: Poster or photo
         type: image
         required: true
-        description: Upload or choose an image. It will be stored in the website's image library.
-      - name: imageShape
-        label: Poster shape
-        type: select
-        default: wide
-        options:
-          values:
-            - { value: wide, label: Wide (16:9) }
-            - { value: standard, label: Standard (4:3) }
-            - { value: square, label: Square (1:1) }
-            - { value: portrait, label: Portrait (3:4) }
       - name: imageAlt
-        label: Image description for accessibility
+        label: Poster description (optional)
         type: string
-        required: true
-      - name: registrationUrl
-        label: Registration link
-        type: string
-        description: Leave blank if registration is not needed.
-      - name: registrationLabel
-        label: Registration button text
-        type: string
-        default: Register here
+        description: Include important details in the poster that are missing from the event description.
       - name: location
-        label: Event location
+        label: Venue (optional)
         type: string
       - name: address
-        label: Street address or city
+        label: Address (optional)
         type: string
-      - name: directionsUrl
-        label: Directions link
+      - name: registrationUrl
+        label: Registration link (optional)
         type: string
-
-settings:
-  content:
-    merge: true
+      - name: slug
+        type: string
+        hidden: true
+      - name: imageShape
+        type: string
+        hidden: true

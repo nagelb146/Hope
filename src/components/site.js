@@ -1,5 +1,5 @@
 import { allPages, pageContent } from "../pages/content.js";
-import { churchEvents, getEventBySlug, sortEventsByDateAndTime } from "../data/events.js";
+import { eventsInDisplayOrder, getEventBySlug } from "../data/events.js";
 import { latestServiceVideos } from "../data/youtube-services.js";
 import { churchStaff } from "../data/staff.js";
 import { sundayServices } from "../data/worship.js";
@@ -231,11 +231,13 @@ function ministryCards() {
   return informationCardGrid(ministryFeatures, { label: "Ministries and events" });
 }
 
-function eventCards({ includeTestEvents = true } = {}) {
-  const events = includeTestEvents ? churchEvents : churchEvents.filter((event) => !event.testOnly);
+function eventCards() {
+  const events = eventsInDisplayOrder();
+  if (events.length === 0) return '<p class="hope-center-link">No events are listed right now.</p>';
+
   return (
     '<div class="hope-events-carousel" data-hope-events-carousel><button class="hope-events-arrow hope-events-arrow-previous" type="button" data-hope-events-previous aria-label="Show previous events" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14 5-7 7 7 7"></path></svg></button><div class="hope-event-grid" role="region" aria-label="Church events. Use the arrow buttons or arrow keys to browse." tabindex="0">' +
-    sortEventsByDateAndTime(events).map(eventCard).join("") +
+    events.map(eventCard).join("") +
     '</div><button class="hope-events-arrow hope-events-arrow-next" type="button" data-hope-events-next aria-label="Show more events" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m10 5 7 7-7 7"></path></svg></button></div>'
   );
 }
@@ -260,7 +262,7 @@ function eventDetailPage(eventSlug) {
   </main>`;
 }
 
-function eventsTeaser({ includeTestEvents = true } = {}) {
+function eventsTeaser() {
   return (
     '<section class="hope-section hope-section-tint" aria-label="Upcoming and past events"><div class="hope-section-topline">' +
     sectionHeading(
@@ -271,7 +273,7 @@ function eventsTeaser({ includeTestEvents = true } = {}) {
     '<a class="hope-text-link" href="' +
     pageHref("events") +
     '">All events <span aria-hidden="true">→</span></a></div>' +
-    eventCards({ includeTestEvents }) +
+    eventCards() +
     '<p class="hope-events-live-link"><a class="hope-text-link" href="' +
     pageHref("events") +
     '">Browse all events <span aria-hidden="true">→</span></a></p>' +

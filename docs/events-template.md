@@ -1,14 +1,10 @@
 # Event pages
 
-The Events page and homepage cards use the event data in `src/data/events.js`. Each card opens the local reusable page at `pages/event-detail.html?event=<slug>`, so the details stay in this project rather than sending visitors to the current production website.
+The homepage, Events page, and event detail page use the same records in `src/data/events.json`. Use [Pages CMS](events-cms.md) to edit events through a form.
 
 ## Add or update an event locally
 
-1. Add a new object to `churchEvents` in `src/data/events.js`.
-2. Give it a unique URL-safe `slug`, such as `community-supper`.
-3. Fill in `title`, `dateTime` (`YYYY-MM-DD`), `time`, and `description`.
-4. Add the poster file to `src/assets/images` and set `image`, its dimensions, and descriptive `imageAlt` text.
-5. Add `location`, `address`, and `directionsUrl` when confirmed. The venue and address become the directions link. For sign-ups, paste the event's form URL into `registrationUrl`; the page then shows a **Register here** button. Leave it blank when no registration form is needed. `registrationLabel` can customize the button wording.
-6. Open `/pages/event-detail.html?event=community-supper`. The listing card is generated from the same object, including the event date and past/upcoming label.
-
-The existing three records are examples taken from the event posters already in the project. Their dates have passed; replace or archive them as new gatherings are confirmed.
+1. Add a record with `title`, `startsAt`, `description`, and `image`. Enter times in Eastern time, using a value such as `2026-12-24T17:30`. Add `endsAt` in the same format when known.
+2. Add the photo to `src/assets/images` and set `image` to its `/images/` path. Set `imageAlt` if the poster adds information the event text does not cover.
+3. Add `location`, `address`, or `registrationUrl` as needed.
+4. Open the event from the Events page. The link comes from the title and start time, or from the record's `slug` if one is set.
