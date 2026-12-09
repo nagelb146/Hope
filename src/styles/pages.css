@@ -214,6 +214,39 @@
   margin-top: 3rem;
 }
 
+.hope-bulletin-preview {
+  display: block;
+  width: min(100%, 44rem);
+  height: clamp(20rem, 65vh, 34rem);
+  margin: 0 auto;
+  border: 1px solid var(--hope-line);
+  border-radius: 1rem;
+  background: var(--hope-white);
+}
+
+.hope-bulletin-archive {
+  max-width: 44rem;
+  margin: 2rem auto 0;
+}
+
+.hope-bulletin-archive ul {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hope-line);
+}
+
+.hope-bulletin-archive li {
+  border-bottom: 1px solid var(--hope-line);
+}
+
+.hope-bulletin-archive a {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0;
+}
+
 .hope-media-page {
   max-width: 80rem;
 }

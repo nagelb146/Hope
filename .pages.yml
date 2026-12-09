@@ -115,11 +115,15 @@ content:
     label: Weekly Bulletin
     type: file
     path: src/data/weekly-bulletin.json
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{date}"
     operations:
       delete: false
     fields:
       - name: date
-        label: Sunday date
+        label: Bulletin date
         type: date
         required: true
         default: ""

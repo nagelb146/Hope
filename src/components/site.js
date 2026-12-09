@@ -2,7 +2,7 @@ import { allPages, pageContent } from "../pages/content.js";
 import { events, getEventBySlug } from "../data/events.js";
 import { latestServiceVideos } from "../data/youtube-services.js";
 import churchStaff from "../data/staff.json";
-import weeklyBulletin from "../data/weekly-bulletin.json";
+import weeklyBulletins from "../data/weekly-bulletin.json";
 import { sundayServices } from "../data/worship.js";
 import { beliefCards, carePageCards, waysToGive } from "../data/cards.js";
 import { ministryFeatures, ministryPages } from "../data/ministries.js";
@@ -479,21 +479,47 @@ function placeholderPanel(title, body, action = "") {
 }
 
 function weeklyBulletinSection() {
-  const { date, pdf } = weeklyBulletin;
-  const issueDate = new Date(`${date}T00:00:00Z`);
-  const hasBulletin =
-    /^\/bulletins\/[^?#\\]+\.pdf$/i.test(pdf) && Number.isFinite(issueDate.getTime());
-  const dateLabel = hasBulletin
-    ? new Intl.DateTimeFormat("en-US", { dateStyle: "full", timeZone: "UTC" }).format(issueDate)
-    : "Bulletin coming soon";
-  const action = hasBulletin
-    ? `<a class="hope-button" href="${escapeHtml(pdf)}" target="_blank" rel="noopener noreferrer">Open bulletin (PDF) <span aria-hidden="true">↗</span></a>`
+  const [latest, ...past] = weeklyBulletins
+    .filter(
+      ({ date, pdf }) =>
+        /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+        Number.isFinite(Date.parse(`${date}T00:00:00Z`)) &&
+        /^\/bulletins\/[^?#\\]+\.pdf$/i.test(pdf),
+    )
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const issueDateFormatter = new Intl.DateTimeFormat("en-US", {
+    dateStyle: "full",
+    timeZone: "UTC",
+  });
+  const formatDate = (date) => issueDateFormatter.format(new Date(`${date}T00:00:00Z`));
+  const pdfUrl = latest ? escapeHtml(latest.pdf) : "";
+  const dateLabel = latest ? formatDate(latest.date) : "Bulletin coming soon";
+  const action = latest
+    ? `<a class="hope-button" href="${pdfUrl}" target="_blank" rel="noopener noreferrer">Open bulletin (PDF) <span aria-hidden="true">↗</span></a>`
     : `<a class="hope-text-link" href="mailto:${churchOfficeEmail}">Ask the church office for this week’s bulletin</a>`;
+  const preview =
+    pdfUrl && globalThis.navigator?.pdfViewerEnabled !== false
+      ? `<iframe class="hope-bulletin-preview" src="${pdfUrl}" title="Weekly bulletin PDF preview" loading="lazy"></iframe>`
+      : "";
+  const archive = past.length
+    ? `<section class="hope-bulletin-archive" aria-labelledby="hope-bulletin-archive-title">
+        <h3 class="hope-card-title" id="hope-bulletin-archive-title">Past bulletins</h3>
+        <ul role="list">${past
+          .map(
+            ({ date, pdf }) =>
+              `<li><a class="hope-text-link" href="${escapeHtml(pdf)}" target="_blank" rel="noopener noreferrer">
+                <time datetime="${date}">${formatDate(date)}</time>
+                <span>PDF <span aria-hidden="true">↗</span></span>
+              </a></li>`,
+          )
+          .join("")}</ul>
+      </section>`
+    : "";
 
   return (
     '<section class="hope-section hope-prose-section">' +
     sectionHeading("Weekly bulletin", dateLabel) +
-    `<p class="hope-center-link">${action}</p></section>`
+    `<p class="hope-center-link">${action}</p>${preview}${archive}</section>`
   );
 }
 
