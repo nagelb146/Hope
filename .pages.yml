@@ -63,3 +63,40 @@ content:
       - name: imageShape
         type: string
         hidden: true
+  - name: staff
+    label: Staff
+    type: file
+    path: src/data/staff.json
+    list: true
+    fields:
+      - name: name
+        label: Full name
+        type: string
+        required: true
+      - name: title
+        label: Role
+        type: string
+        required: true
+      - name: bio
+        label: Short bio (optional)
+        type: text
+      - name: image
+        label: Portrait (optional)
+        type: image
+        description: Leave blank to use a person icon.
+      - name: imageAlt
+        label: Portrait description (optional)
+        type: string
+      - name: email
+        label: Public email (optional)
+        type: string
+        description: Leave blank to direct visitors to the church office.
+        pattern:
+          regex: '^(?:[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+)?$'
+          message: Enter a full email address, such as name@example.org.
+      - name: phone
+        label: Public phone (optional)
+        type: string
+        pattern:
+          regex: '^(?:(?:\+?1[ .-]?)?(?:\([0-9]{3}\)|[0-9]{3})[ .-]?[0-9]{3}[ .-]?[0-9]{4})?$'
+          message: Enter a phone number with its area code, such as (440) 555-0123.

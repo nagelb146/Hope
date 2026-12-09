@@ -23,13 +23,15 @@ Pushing to the `master` branch runs the workflow in `.github/workflows/pages.yml
 
 Reusable React components are in `src/components/react-components.jsx`. The existing page templates use a small static-markup adapter in `src/components/render-react.js` to reuse those components without changing the current layouts and navigation all at once. New and changed UI should use the React components; the remaining page templates can move to JSX as they are revised.
 
-- `src/data/` contains service times, staff, contact details, ministry content, and the CMS-managed event list.
+- `src/data/` contains service times, contact details, ministry content, and the event and staff lists managed in Pages CMS.
 - `src/pages/content.js` defines page titles, introductions, and header images.
 - `src/styles/` contains the site-wide and component styles.
 - `src/assets/` contains the church logos, photos, and event images.
 - `pages/` contains Vite HTML entry points for the website routes.
 
-Add or update events through Pages CMS. The setup and event editing guide is in [`docs/events-cms.md`](docs/events-cms.md); the event records live in `src/data/events.json` and drive both the event cards and detail pages. Add staff in `src/data/staff.js`; missing portraits use the shared icon placeholder.
+Use Pages CMS to edit [events](docs/events-cms.md) and staff. The event records in `src/data/events.json` drive both the event cards and detail pages.
+
+In **Staff**, add or edit a profile, drag it into the order you want, and save. Only the name and role are required. A missing portrait uses the person icon, and a missing email directs visitors to the church office. The staff records are in `src/data/staff.json`.
 
 ## Current limits
 

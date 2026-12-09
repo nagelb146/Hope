@@ -1,7 +1,7 @@
 import { allPages, pageContent } from "../pages/content.js";
 import { events, getEventBySlug } from "../data/events.js";
 import { latestServiceVideos } from "../data/youtube-services.js";
-import { churchStaff } from "../data/staff.js";
+import churchStaff from "../data/staff.json";
 import { sundayServices } from "../data/worship.js";
 import { beliefCards, carePageCards, waysToGive } from "../data/cards.js";
 import { ministryFeatures, ministryPages } from "../data/ministries.js";

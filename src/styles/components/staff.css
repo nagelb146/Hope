@@ -50,10 +50,6 @@
   opacity: 0.82;
 }
 
-.hope-staff-photo-focus-left {
-  object-position: left center;
-}
-
 .hope-staff-copy {
   display: flex;
   flex-direction: column;
@@ -65,19 +61,6 @@
 .hope-staff-copy .hope-card-kicker {
   margin-bottom: 0.55rem;
   color: #315d91;
-}
-
-.hope-staff-placeholder-label {
-  display: inline-flex;
-  margin: 0 0 0.7rem;
-  padding: 0.28rem 0.55rem;
-  border-radius: 999px;
-  color: #405774;
-  background: #edf3f8;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .hope-staff-copy h3 {
@@ -105,10 +88,8 @@
   gap: 0.55rem 1rem;
 }
 
-.hope-staff-email-placeholder {
-  margin: 0;
-  color: #62748b;
-  font-size: 0.82rem;
+.hope-staff-copy h3 + .hope-staff-contacts {
+  margin-top: 1rem;
 }
 
 .hope-staff-empty {

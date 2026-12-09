@@ -237,13 +237,14 @@ export function CareContactCard({
 }
 
 export function StaffProfileCard({ profile, officeEmail }) {
-  const phone = profile.phone || "";
-  const image = typeof profile.image === "string" ? profile.image.trim() : "";
+  const email = profile.email?.trim();
+  const phone = profile.phone?.trim();
+  const image = cmsImageSource(profile.image);
   return (
     <article className="hope-staff-card hope-panel">
       {image ? (
         <img
-          className={`hope-staff-photo${profile.imageFocus === "left" ? " hope-staff-photo-focus-left" : ""}`}
+          className="hope-staff-photo"
           src={image}
           width="720"
           height="540"
@@ -263,25 +264,20 @@ export function StaffProfileCard({ profile, officeEmail }) {
         </div>
       )}
       <div className="hope-staff-copy">
-        {profile.placeholder ? <p className="hope-staff-placeholder-label">Coming soon</p> : null}
         <p className="hope-card-kicker">{profile.title}</p>
         <h3>{profile.name}</h3>
-        <p className="hope-staff-bio">{profile.bio}</p>
-        {profile.placeholder ? (
-          <p className="hope-staff-email-placeholder">Staff details will be added soon.</p>
-        ) : (
-          <div className="hope-staff-contacts">
-            <a className="hope-text-link" href={`mailto:${profile.email || officeEmail}`}>
-              {profile.email ? `Email ${profile.name}` : "Email the church office"}{" "}
-              <span aria-hidden="true">→</span>
+        {profile.bio ? <p className="hope-staff-bio">{profile.bio}</p> : null}
+        <div className="hope-staff-contacts">
+          <a className="hope-text-link" href={`mailto:${email || officeEmail}`}>
+            {email ? `Email ${profile.name}` : "Email the church office"}{" "}
+            <span aria-hidden="true">→</span>
+          </a>
+          {phone ? (
+            <a className="hope-text-link" href={`tel:${phone.replace(/[^+\d]/g, "")}`}>
+              Call {phone}
             </a>
-            {phone ? (
-              <a className="hope-text-link" href={`tel:${phone.replace(/[^+\d]/g, "")}`}>
-                Call {phone}
-              </a>
-            ) : null}
-          </div>
-        )}
+          ) : null}
+        </div>
       </div>
     </article>
   );
@@ -298,12 +294,12 @@ function eventImageLayout(event) {
   return eventImageShapes[event.imageShape] || eventImageShapes.wide;
 }
 
-function eventImageSource(image) {
-  if (/^https?:\/\//i.test(image)) return image;
-
+function cmsImageSource(image) {
   const normalized = String(image || "")
     .replaceAll("\\", "/")
     .trim();
+  if (!normalized || /^https?:\/\//i.test(normalized)) return normalized;
+
   const publicImagePath = normalized.match(/(?:^|\/)images\/(.+)$/i)?.[1];
   const path =
     publicImagePath ||
@@ -324,7 +320,7 @@ export function EventCard({ event }) {
         <span className="hope-event-image-frame">
           <img
             className={`hope-event-image${square ? " hope-event-image-square" : ""}`}
-            src={eventImageSource(event.image)}
+            src={cmsImageSource(event.image)}
             width={width}
             height={height}
             alt={event.imageAlt || ""}
@@ -371,7 +367,7 @@ export function EventDetailCard({ event, eventsHref, officeEmail }) {
           style={{ "--hope-event-poster-ratio": `${width} / ${height}` }}
         >
           <img
-            src={eventImageSource(event.image)}
+            src={cmsImageSource(event.image)}
             width={width}
             height={height}
             alt={event.imageAlt || ""}
