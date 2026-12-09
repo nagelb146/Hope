@@ -440,3 +440,16 @@ export function EventDetailCard({ event, eventsHref, officeEmail }) {
 export function SiteMarkup({ html }) {
   return <div className="hope-react-shell" dangerouslySetInnerHTML={{ __html: html }} />;
 }
+
+export function PdfAttachment({ href, title }) {
+  return (
+    <a className="hope-pdf-attachment hope-panel" href={href} target="_blank" rel="noopener noreferrer">
+      <pdf-thumbnail aria-hidden="true">PDF</pdf-thumbnail>
+      <span className="hope-pdf-attachment-copy">
+        <strong>{title}</strong>
+        <small>PDF document</small>
+      </span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  );
+}

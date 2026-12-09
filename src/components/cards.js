@@ -2,6 +2,7 @@ import {
   CareContactCard,
   InformationCardGrid,
   OfficeContactActions,
+  PdfAttachment,
   StaffProfileCard,
   YouthIcon,
 } from "./react-components.jsx";
@@ -23,4 +24,8 @@ export function staffProfileCard(profile, officeEmail) {
 
 export function informationCardGrid(cards, options = {}) {
   return renderReact(InformationCardGrid, { cards, ...options });
+}
+
+export function pdfAttachment(props) {
+  return renderReact(PdfAttachment, props);
 }

@@ -7,7 +7,7 @@ import { sundayServices } from "../data/worship.js";
 import { beliefCards, carePageCards, waysToGive } from "../data/cards.js";
 import { ministryFeatures, ministryPages } from "../data/ministries.js";
 import { churchOfficeEmail, churchOfficePhone, churchOfficeTel } from "../data/contact.js";
-import { careContactCard, informationCardGrid, staffProfileCard } from "./cards.js";
+import { careContactCard, informationCardGrid, pdfAttachment, staffProfileCard } from "./cards.js";
 import { eventCarousel, eventDetailCard } from "./event-cards.js";
 import { ministryPage } from "./ministry-page.js";
 import { escapeHtml } from "./html.js";
@@ -491,35 +491,22 @@ function weeklyBulletinSection() {
     dateStyle: "full",
     timeZone: "UTC",
   });
-  const formatDate = (date) => issueDateFormatter.format(new Date(`${date}T00:00:00Z`));
-  const pdfUrl = latest ? escapeHtml(latest.pdf) : "";
-  const dateLabel = latest ? formatDate(latest.date) : "Bulletin coming soon";
-  const action = latest
-    ? `<a class="hope-button" href="${pdfUrl}" target="_blank" rel="noopener noreferrer">Open bulletin (PDF) <span aria-hidden="true">↗</span></a>`
-    : `<a class="hope-text-link" href="mailto:${churchOfficeEmail}">Ask the church office for this week’s bulletin</a>`;
-  const preview =
-    pdfUrl && globalThis.navigator?.pdfViewerEnabled !== false
-      ? `<iframe class="hope-bulletin-preview" src="${pdfUrl}" title="Weekly bulletin PDF preview" loading="lazy"></iframe>`
-      : "";
+  const attachment = ({ date, pdf }) =>
+    pdfAttachment({ href: pdf, title: issueDateFormatter.format(new Date(`${date}T00:00:00Z`)) });
+  const current = latest
+    ? attachment(latest)
+    : `<p class="hope-center-link"><a class="hope-text-link" href="mailto:${churchOfficeEmail}">Ask the church office for this week’s bulletin</a></p>`;
   const archive = past.length
     ? `<section class="hope-bulletin-archive" aria-labelledby="hope-bulletin-archive-title">
         <h3 class="hope-card-title" id="hope-bulletin-archive-title">Past bulletins</h3>
-        <ul role="list">${past
-          .map(
-            ({ date, pdf }) =>
-              `<li><a class="hope-text-link" href="${escapeHtml(pdf)}" target="_blank" rel="noopener noreferrer">
-                <time datetime="${date}">${formatDate(date)}</time>
-                <span>PDF <span aria-hidden="true">↗</span></span>
-              </a></li>`,
-          )
-          .join("")}</ul>
+        <ul role="list">${past.map((bulletin) => `<li>${attachment(bulletin)}</li>`).join("")}</ul>
       </section>`
     : "";
 
   return (
     '<section class="hope-section hope-prose-section">' +
-    sectionHeading("Weekly bulletin", dateLabel) +
-    `<p class="hope-center-link">${action}</p>${preview}${archive}</section>`
+    sectionHeading("Weekly bulletin", latest ? "Latest bulletin" : "Bulletin coming soon") +
+    `<div class="hope-bulletin-issues">${current}${archive}</div></section>`
   );
 }
 

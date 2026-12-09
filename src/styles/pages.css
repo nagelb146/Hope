@@ -214,37 +214,63 @@
   margin-top: 3rem;
 }
 
-.hope-bulletin-preview {
-  display: block;
-  width: min(100%, 44rem);
-  height: clamp(20rem, 65vh, 34rem);
+.hope-bulletin-issues {
+  max-width: 32rem;
   margin: 0 auto;
-  border: 1px solid var(--hope-line);
-  border-radius: 1rem;
-  background: var(--hope-white);
 }
 
 .hope-bulletin-archive {
-  max-width: 44rem;
-  margin: 2rem auto 0;
+  margin-top: 2rem;
 }
 
 .hope-bulletin-archive ul {
+  display: grid;
+  gap: 0.75rem;
   margin: 0.75rem 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--hope-line);
 }
 
-.hope-bulletin-archive li {
-  border-bottom: 1px solid var(--hope-line);
+.hope-pdf-attachment {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  gap: clamp(0.75rem, 3vw, 1.25rem);
+  align-items: center;
+  padding: 0.75rem;
+  color: var(--hope-ink);
+  text-decoration: none;
 }
 
-.hope-bulletin-archive a {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.8rem 0;
+.hope-pdf-attachment:hover,
+.hope-pdf-attachment:focus-visible {
+  border-color: var(--hope-ink);
+}
+
+.hope-pdf-attachment pdf-thumbnail {
+  display: grid;
+  height: 5rem;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 0.35rem;
+  background: #e6f2f8;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.hope-pdf-attachment canvas {
+  max-width: 100%;
+  max-height: 5rem;
+  object-fit: contain;
+  box-shadow: 0 1px 3px rgb(0 35 96 / 18%);
+}
+
+.hope-pdf-attachment-copy {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.hope-pdf-attachment-copy small {
+  color: var(--hope-muted);
 }
 
 .hope-media-page {
