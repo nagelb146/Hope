@@ -1,32 +1,15 @@
 [
   {
-    "slug": "festival-of-lights",
-    "title": "Festival of Lights",
-    "dateTime": "2026-12-05",
-    "startTime": "15:00",
-    "time": "3:00–6:00 PM",
-    "registrationUrl": "",
-    "registrationLabel": "Register here",
-    "location": "Ely Square",
-    "address": "Elyria, OH",
-    "directionsUrl": "https://maps.google.com/?q=Ely+Square,+Elyria,+OH",
-    "description": "Celebrate the season with neighbors at Ely Square.",
-    "image": "/images/event-festival-of-lights.webp",
-    "imageShape": "wide",
-    "imageAlt": "Festival of Lights event poster"
-  },
-  {
     "slug": "volunteer-appreciation",
     "title": "Volunteer Appreciation",
     "dateTime": "2026-11-30",
     "startTime": "17:30",
     "time": "5:30–6:30 PM",
-    "registrationUrl": "",
-    "registrationLabel": "Register here",
     "description": "An evening to thank the people who give their time in service.",
     "image": "/images/event-volunteer-appreciation.webp",
     "imageShape": "wide",
-    "imageAlt": "Volunteer Appreciation event poster"
+    "imageAlt": "Volunteer Appreciation event poster",
+    "registrationLabel": "Register here"
   },
   {
     "slug": "the-chosen-s6e1-pre-screening",
@@ -34,15 +17,15 @@
     "dateTime": "2026-11-13",
     "startTime": "18:30",
     "time": "6:30–8:30 PM",
+    "description": "Join us for an early access screening of The Chosen season 6, episode 1.",
+    "image": "/images/event-chosen-screening.webp",
+    "imageShape": "standard",
+    "imageAlt": "The Chosen season 6 episode 1 screening poster",
     "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdRE3LMzi2HlVR4_RieCT7KnklKOvBbfp1fQU3Bxch-Np426Q/viewform",
     "registrationLabel": "Register here",
     "location": "Hope Community Church",
     "address": "312 3rd St, Elyria, OH 44035",
-    "directionsUrl": "https://maps.google.com/?q=312+3rd+St,+Elyria,+OH+44035",
-    "description": "Join us for an early access screening of The Chosen season 6, episode 1.",
-    "image": "/images/event-chosen-screening.webp",
-    "imageShape": "standard",
-    "imageAlt": "The Chosen season 6 episode 1 screening poster"
+    "directionsUrl": "https://maps.google.com/?q=312+3rd+St,+Elyria,+OH+44035"
   },
   {
     "slug": "christmas-at-hope",
@@ -50,14 +33,13 @@
     "dateTime": "2026-12-24",
     "startTime": "17:30",
     "time": "5:30 PM",
-    "registrationUrl": "",
-    "registrationLabel": "Register here",
-    "location": "Hope Community Church",
-    "address": "312 3rd St, Elyria, OH 44035",
-    "directionsUrl": "https://maps.google.com/?q=312+3rd+St,+Elyria,+OH+44035",
     "description": "Celebrate Christmas at Hope Community Church.",
     "image": "/images/event-christmas-at-hope.png",
     "imageShape": "square",
-    "imageAlt": "Christmas at Hope on December 24 at 5:30 PM."
+    "imageAlt": "Christmas at Hope on December 24 at 5:30 PM.",
+    "registrationLabel": "Register here",
+    "location": "Hope Community Church",
+    "address": "312 3rd St, Elyria, OH 44035",
+    "directionsUrl": "https://maps.google.com/?q=312+3rd+St,+Elyria,+OH+44035"
   }
 ]
