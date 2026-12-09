@@ -53,10 +53,10 @@ content:
       - name: registrationUrl
         label: Registration link (optional)
         type: string
-        description: Paste the public link people use to sign up. Open it in a private window to check that visitors can use it.
+        description: Paste the full signup link from your browser's address bar, including the https:// or http:// at the start. Leave this blank if no signup is needed.
         pattern:
           regex: '^(?:https?://(?:[A-Za-z0-9-]+\.)+[A-Za-z0-9-]+(?::[0-9]{1,5})?(?:[/?#][^\s\\]*)?)?$'
-          message: Paste a full link starting with https:// or http://, or leave this blank.
+          message: Enter the full signup link, including https:// or http://.
       - name: slug
         type: string
         hidden: true
