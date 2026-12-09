@@ -281,9 +281,29 @@ export function StaffProfileCard({ profile, officeEmail }) {
   );
 }
 
+const eventImageShapes = {
+  wide: { width: 16, height: 9 },
+  standard: { width: 4, height: 3 },
+  square: { width: 1, height: 1 },
+  portrait: { width: 3, height: 4 },
+};
+
+function eventImageLayout(event) {
+  if (event.imageShape && eventImageShapes[event.imageShape]) {
+    return eventImageShapes[event.imageShape];
+  }
+  return { width: event.imageWidth || 16, height: event.imageHeight || 9 };
+}
+
+function eventImageSource(image) {
+  if (/^https?:\/\//i.test(image)) return image;
+  const path = image.startsWith("/") ? image.slice(1) : `images/${image}`;
+  return `${import.meta.env.BASE_URL}${path}`;
+}
+
 export function EventCard({ event }) {
-  const square =
-    event.imageWidth / event.imageHeight >= 0.9 && event.imageWidth / event.imageHeight <= 1.1;
+  const { width, height } = eventImageLayout(event);
+  const square = width / height >= 0.9 && width / height <= 1.1;
   return (
     <article className="hope-event-card hope-panel">
       <a
@@ -293,9 +313,9 @@ export function EventCard({ event }) {
         <span className="hope-event-image-frame">
           <img
             className={`hope-event-image${square ? " hope-event-image-square" : ""}`}
-            src={`/images/${event.image}`}
-            width={event.imageWidth}
-            height={event.imageHeight}
+            src={eventImageSource(event.image)}
+            width={width}
+            height={height}
             alt={event.imageAlt}
             loading="lazy"
           />
@@ -324,8 +344,8 @@ export function EventDetailCard({
   dateLabel = eventDateLabel(event.dateTime),
   status = eventStatus(event),
 }) {
-  const square =
-    event.imageWidth / event.imageHeight >= 0.9 && event.imageWidth / event.imageHeight <= 1.1;
+  const { width, height } = eventImageLayout(event);
+  const square = width / height >= 0.9 && width / height <= 1.1;
   return (
     <>
       <a className="hope-event-back" href={eventsHref}>
@@ -336,12 +356,12 @@ export function EventDetailCard({
       >
         <figure
           className="hope-event-detail-poster"
-          style={{ "--hope-event-poster-ratio": `${event.imageWidth} / ${event.imageHeight}` }}
+          style={{ "--hope-event-poster-ratio": `${width} / ${height}` }}
         >
           <img
-            src={`/images/${event.image}`}
-            width={event.imageWidth}
-            height={event.imageHeight}
+            src={eventImageSource(event.image)}
+            width={width}
+            height={height}
             alt={event.imageAlt}
             fetchPriority="high"
           />

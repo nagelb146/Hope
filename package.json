@@ -11,7 +11,7 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "playwright test",
-    "format": "prettier --write index.html package.json .prettierrc.json vite.config.js playwright.config.js README.md \"src/**/*.{css,js,jsx,json,md,html}\" \"pages/**/*.html\" \"tests/**/*.js\" \"scripts/**/*.mjs\" \"docs/**/*.md\"",
+    "format": "prettier --write index.html package.json .pages.yml .prettierrc.json vite.config.js playwright.config.js README.md \"src/**/*.{css,js,jsx,json,md,html}\" \"pages/**/*.html\" \"tests/**/*.js\" \"scripts/**/*.mjs\" \"docs/**/*.md\"",
     "update:youtube": "node scripts/update-youtube-services.mjs"
   },
   "devDependencies": {

@@ -1,0 +1,80 @@
+media:
+  input: src/assets/images
+  output: /images
+
+content:
+  - name: events
+    label: Events
+    type: file
+    path: src/data/events.json
+    list: true
+    fields:
+      - name: slug
+        label: Event URL name
+        type: string
+        required: true
+        pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        description: Lowercase words separated by hyphens, such as summer-picnic.
+      - name: title
+        label: Event name
+        type: string
+        required: true
+      - name: dateTime
+        label: Event date
+        type: date
+        options:
+          format: yyyy-MM-dd
+        required: true
+      - name: startTime
+        label: Start time for event sorting
+        type: string
+        description: Use 24-hour time, such as 17:30. This keeps events in time order.
+      - name: time
+        label: Time shown on the website
+        type: string
+        required: true
+        description: "Example: 5:30–6:30 PM."
+      - name: description
+        label: Short event description
+        type: text
+        required: true
+      - name: image
+        label: Event poster or photo
+        type: image
+        required: true
+        description: Upload or choose an image. It will be stored in the website's image library.
+      - name: imageShape
+        label: Poster shape
+        type: select
+        default: wide
+        options:
+          values:
+            - { value: wide, label: Wide (16:9) }
+            - { value: standard, label: Standard (4:3) }
+            - { value: square, label: Square (1:1) }
+            - { value: portrait, label: Portrait (3:4) }
+      - name: imageAlt
+        label: Image description for accessibility
+        type: string
+        required: true
+      - name: registrationUrl
+        label: Registration link
+        type: string
+        description: Leave blank if registration is not needed.
+      - name: registrationLabel
+        label: Registration button text
+        type: string
+        default: Register here
+      - name: location
+        label: Event location
+        type: string
+      - name: address
+        label: Street address or city
+        type: string
+      - name: directionsUrl
+        label: Directions link
+        type: string
+
+settings:
+  content:
+    merge: true
