@@ -21,7 +21,6 @@ import "../styles/components/faq.css";
 import "../styles/components/form.css";
 import "../styles/components/footer.css";
 import "./header-injection.js";
-import "./event-carousel.js";
 import "./hero-background-video.js";
 
 import { createElement } from "react";
@@ -59,7 +58,6 @@ function renderRoute(url, { scrollToTop = true, focusMain = false } = {}) {
 
   const eventSlug = url.searchParams.get("event");
   const event = page === "event-detail" ? getEventBySlug(eventSlug) : null;
-  window.HopeEventCarousel?.destroy?.();
   flushSync(() => {
     reactRoot.render(
       createElement(SiteMarkup, { html: prefixRootUrls(renderSite(page, { eventSlug })) }),
@@ -85,7 +83,11 @@ function renderRoute(url, { scrollToTop = true, focusMain = false } = {}) {
     );
   }
 
-  window.HopeEventCarousel?.init(root);
+  if (root.querySelector("swiper-container") && !customElements.get("swiper-container")) {
+    import("swiper/element/bundle")
+      .then(({ register }) => register())
+      .catch((error) => console.error("Could not load the event carousel.", error));
+  }
   window.HopeHeroBackgroundVideo?.init(root);
 
   const anchor = url.hash && document.getElementById(url.hash.slice(1));

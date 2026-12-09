@@ -7,7 +7,7 @@ import { beliefCards, carePageCards, waysToGive } from "../data/cards.js";
 import { ministryFeatures, ministryPages } from "../data/ministries.js";
 import { churchOfficeEmail, churchOfficePhone, churchOfficeTel } from "../data/contact.js";
 import { careContactCard, informationCardGrid, staffProfileCard } from "./cards.js";
-import { eventCard, eventDetailCard } from "./event-cards.js";
+import { eventCarousel, eventDetailCard } from "./event-cards.js";
 import { ministryPage } from "./ministry-page.js";
 import { escapeHtml } from "./html.js";
 import { sectionHeading } from "./section-heading.js";
@@ -231,16 +231,6 @@ function ministryCards() {
   return informationCardGrid(ministryFeatures, { label: "Ministries and events" });
 }
 
-function eventCards() {
-  if (events.length === 0) return '<p class="hope-center-link">No events are listed right now.</p>';
-
-  return (
-    '<div class="hope-events-carousel" data-hope-events-carousel><button class="hope-events-arrow hope-events-arrow-previous" type="button" data-hope-events-previous aria-label="Show previous events" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14 5-7 7 7 7"></path></svg></button><div class="hope-event-grid" role="region" aria-label="Church events. Use the arrow buttons or arrow keys to browse." tabindex="0">' +
-    events.map(eventCard).join("") +
-    '</div><button class="hope-events-arrow hope-events-arrow-next" type="button" data-hope-events-next aria-label="Show more events" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m10 5 7 7-7 7"></path></svg></button></div>'
-  );
-}
-
 function eventDetailPage(eventSlug) {
   const event = getEventBySlug(eventSlug);
   if (!event) {
@@ -272,7 +262,7 @@ function eventsTeaser() {
     '<a class="hope-text-link" href="' +
     pageHref("events") +
     '">All events <span aria-hidden="true">→</span></a></div>' +
-    eventCards() +
+    eventCarousel(events) +
     '<p class="hope-events-live-link"><a class="hope-text-link" href="' +
     pageHref("events") +
     '">Browse all events <span aria-hidden="true">→</span></a></p>' +
@@ -593,7 +583,7 @@ function pageSpecificContent(slug) {
           "Upcoming / Past Events",
           "Browse gatherings, celebrations, and ways to serve our community.",
         ) +
-        eventCards() +
+        eventCarousel(events) +
         '<p class="hope-center-link"><a href="mailto:church@hopeelyria.org">Questions about an event? Contact the church office.</a></p></section>'
       );
 
