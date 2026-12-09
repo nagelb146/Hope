@@ -1,0 +1,24 @@
+{
+  "name": "hope-community-church-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local vanilla HTML, CSS, and JavaScript preview with Squarespace-ready components.",
+  "scripts": {
+    "predev": "node scripts/update-youtube-services.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "prebuild": "node scripts/update-youtube-services.mjs",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "playwright test",
+    "format": "prettier --write index.html package.json .prettierrc.json vite.config.js playwright.config.js README.md \"src/**/*.{css,js,json,md,html}\" \"pages/**/*.html\" \"tests/**/*.js\" \"scripts/**/*.mjs\" \"docs/**/*.md\" \"squarespace/**/*.{css,js,json,html,md}\"",
+    "update:youtube": "node scripts/update-youtube-services.mjs",
+    "export:squarespace": "node scripts/update-youtube-services.mjs && node scripts/export-squarespace.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "prettier": "3.10.2",
+    "vite": "8.4.1"
+  }
+}

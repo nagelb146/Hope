@@ -1,0 +1,95 @@
+.hope-loading-mask {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: rgb(247 251 254 / 72%);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 400ms ease,
+    visibility 400ms ease;
+}
+
+.hope-loading-mask.is-hiding {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.hope-loading-content {
+  display: grid;
+  justify-items: center;
+  gap: 1.4rem;
+  width: min(28rem, calc(100vw - 3rem));
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  border: 1px solid rgb(214 225 237 / 68%);
+  border-radius: 1.4rem;
+  background: rgb(255 255 255 / 78%);
+  box-shadow: 0 1.25rem 3rem rgb(0 35 96 / 12%);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.hope-loading-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: hope-loading-breathe 1.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.hope-loading-progress {
+  position: relative;
+  display: block;
+  width: 4.5rem;
+  height: 0.2rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #d6e1ed;
+}
+
+.hope-loading-progress::after {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 45%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #58a5db, #f4bd19);
+  content: "";
+  animation: hope-loading-progress 1.25s ease-in-out infinite;
+}
+
+@keyframes hope-loading-breathe {
+  0%,
+  100% {
+    opacity: 0.82;
+    transform: translateY(0) scale(0.985);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-0.25rem) scale(1);
+  }
+}
+
+@keyframes hope-loading-progress {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(245%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hope-loading-mask {
+    transition: none;
+  }
+  .hope-loading-logo,
+  .hope-loading-progress::after {
+    animation: none;
+  }
+}

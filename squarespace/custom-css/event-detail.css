@@ -1,0 +1,192 @@
+/* Reusable event detail page | Hope-scoped styles for Squarespace Custom CSS. */
+.hope-event-detail-page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.hope-event-back {
+  display: inline-block;
+  margin-bottom: 1.2rem;
+  color: var(--hope-ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.hope-event-detail-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 1.25rem;
+  box-shadow: 0 1rem 2.7rem rgb(0 35 96 / 8%);
+}
+.hope-event-detail-card-square {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+}
+
+.hope-event-detail-poster {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: var(--hope-event-poster-ratio, 1.3 / 1);
+  background: #e6f2f8;
+}
+
+.hope-event-detail-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.hope-event-detail-copy {
+  align-self: center;
+  padding: 1rem clamp(1rem, 2vw, 1.5rem);
+}
+
+.hope-event-detail-copy h1 {
+  margin: 0;
+  color: var(--hope-ink);
+  font: 500 clamp(2.2rem, 3.5vw, 3.4rem) / 1.04 var(--hope-font);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.hope-event-detail-copy .hope-event-status {
+  margin: 0 0 0.5rem;
+  color: var(--hope-ink);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hope-event-detail-description {
+  max-width: 39rem;
+  margin: 0.75rem 0 1rem;
+  color: var(--hope-muted);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.hope-event-detail-facts {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.hope-event-detail-facts > div {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.hope-event-detail-facts dt {
+  color: var(--hope-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.hope-event-detail-facts dd {
+  margin: 0;
+  color: var(--hope-ink);
+  line-height: 1.5;
+}
+
+.hope-event-detail-facts dd span {
+  color: var(--hope-muted);
+}
+
+.hope-event-location-link {
+  color: var(--hope-ink);
+  font-weight: 500;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.hope-event-location-link:focus-visible {
+  outline: 3px solid var(--hope-gold);
+  outline-offset: 3px;
+}
+
+.hope-event-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.2rem;
+  margin-top: 1rem;
+}
+
+.hope-event-contact {
+  display: grid;
+  justify-items: start;
+  gap: 0.2rem;
+}
+
+.hope-event-contact-label {
+  color: #526782;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hope-event-detail-actions .hope-text-link {
+  color: var(--hope-ink);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+.hope-event-detail-actions .hope-button {
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  transition: background-color 160ms ease;
+}
+
+.hope-event-detail-actions .hope-button:hover {
+  background: #174b7a;
+}
+
+.hope-event-detail-actions .hope-button:focus-visible,
+.hope-event-back:focus-visible,
+.hope-event-detail-actions .hope-text-link:focus-visible {
+  outline: 3px solid var(--hope-gold);
+  outline-offset: 3px;
+}
+
+.hope-event-not-found {
+  display: grid;
+  min-height: 60vh;
+  align-content: center;
+  justify-items: start;
+  gap: 0.9rem;
+}
+
+.hope-event-not-found h1,
+.hope-event-not-found p {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .hope-event-detail-card {
+    grid-template-columns: 1fr;
+  }
+
+  .hope-event-detail-poster {
+    align-self: auto;
+  }
+
+  .hope-event-detail-copy {
+    padding: 1.5rem;
+  }
+}

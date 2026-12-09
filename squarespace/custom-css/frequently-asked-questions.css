@@ -1,0 +1,51 @@
+/* Frequently asked questions | Hope-scoped styles for Squarespace Custom CSS. */
+.hope-faq-section {
+  color: var(--hope-ink);
+  background: var(--hope-paper);
+  font-family: var(--hope-font);
+}
+.hope-faq-list {
+  max-width: 52rem;
+  margin: 0 auto;
+  border-top: 1px solid var(--hope-line);
+}
+.hope-faq-list details {
+  border-bottom: 1px solid var(--hope-line);
+}
+.hope-faq-list summary {
+  position: relative;
+  padding: 1.2rem 2.5rem 1.2rem 0;
+  color: var(--hope-ink);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.hope-faq-list summary::-webkit-details-marker {
+  display: none;
+}
+.hope-faq-list summary::after {
+  position: absolute;
+  right: 0.3rem;
+  content: "+";
+  color: var(--hope-ink);
+  font-size: 1.3rem;
+}
+.hope-faq-list details[open] summary::after {
+  content: "−";
+}
+.hope-faq-list details p {
+  max-width: 45rem;
+  margin: 0;
+  padding: 0 0 1.25rem;
+  color: var(--hope-muted);
+  line-height: 1.75;
+}
+.hope-faq-list details p a {
+  color: var(--hope-ink);
+  font-weight: 700;
+  text-underline-offset: 0.18em;
+}
+.hope-faq-list summary:focus-visible {
+  outline: 3px solid var(--hope-coral);
+  outline-offset: 3px;
+}

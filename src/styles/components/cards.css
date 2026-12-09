@@ -1,0 +1,209 @@
+.hope-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.25rem);
+  margin: 0 auto;
+}
+
+.hope-card-grid-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.hope-card-grid-compact {
+  max-width: 57rem;
+}
+
+.hope-card-grid + .hope-card-grid,
+.hope-card-grid + aside {
+  margin-top: 1.25rem;
+}
+
+.hope-card {
+  --hope-card-accent: var(--hope-theme-accent, var(--hope-ink));
+  --hope-card-tint: var(--hope-theme-tint, var(--hope-paper));
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: clamp(1.2rem, 2.5vw, 1.75rem);
+  color: var(--hope-ink);
+  font-family: var(--hope-font);
+}
+
+.hope-card-media {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  width: 100%;
+  height: 7rem;
+  margin-bottom: 0.25rem;
+  padding: 0.65rem 0.9rem;
+  place-items: center start;
+  border-radius: 0.65rem;
+  color: var(--hope-card-accent);
+  background: var(--hope-card-tint);
+}
+
+.hope-card-media img {
+  display: block;
+  width: auto;
+  max-width: min(100%, 12.5rem);
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.hope-card-media-icon > span {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 1px solid var(--hope-line);
+  border-radius: 50%;
+  background: var(--hope-white);
+}
+
+.hope-card-media-icon svg {
+  display: block;
+  width: 1.8rem;
+  height: 1.8rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hope-card-media-icon svg circle {
+  fill: currentColor;
+  stroke: none;
+}
+
+.hope-card > .hope-card-kicker {
+  margin: 0;
+  color: var(--hope-card-accent);
+}
+
+.hope-card-title {
+  margin: 0;
+  color: var(--hope-ink);
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.hope-card-title-with-suffix {
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  letter-spacing: -0.04em;
+}
+
+.hope-card-title-with-suffix span {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.hope-card-description {
+  max-width: 40rem;
+  margin: 0;
+  color: var(--hope-muted);
+}
+
+.hope-card-footer {
+  margin-top: auto;
+  padding-top: 0.55rem;
+}
+
+.hope-card-action-stretched::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  content: "";
+}
+
+.hope-card-action-stretched:focus-visible {
+  outline: none;
+}
+
+.hope-card-action-stretched:focus-visible::after {
+  outline: 3px solid var(--hope-card-accent);
+  outline-offset: 3px;
+}
+
+.hope-card-action-stretched:hover {
+  color: var(--hope-card-accent);
+}
+
+.hope-card-related-links {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.55rem;
+  margin-top: 0.2rem;
+}
+
+.hope-card-related {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--hope-theme-accent, var(--hope-line)) 18%, var(--hope-line));
+  border-radius: 0.65rem;
+  color: var(--hope-theme-accent, var(--hope-ink));
+  background: var(--hope-theme-tint, var(--hope-card-tint));
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.hope-card-related > span:first-child {
+  min-width: 0;
+}
+
+.hope-card-related > span:last-child {
+  flex: 0 0 auto;
+}
+
+.hope-card-related strong {
+  color: inherit;
+}
+
+.hope-card-related small {
+  display: block;
+  color: var(--hope-muted);
+}
+
+.hope-card-related:hover strong {
+  text-decoration: underline;
+}
+
+.hope-card-related:focus-visible {
+  outline: 3px solid var(--hope-theme-accent, var(--hope-ink));
+  outline-offset: 3px;
+}
+
+/* Keep the ministry label tiles compact inside service time cards. */
+.hope-services .hope-card-related-links {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.hope-services .hope-card-related {
+  gap: 0.35rem;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 960px) {
+  .hope-card-grid-three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .hope-card-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,243 @@
+/* Upcoming events | Hope-scoped styles for Squarespace Custom CSS. */
+.hope-section-tint {
+  background: var(--hope-section-tint);
+}
+.hope-section-topline {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.hope-section-topline .hope-section-heading {
+  margin-left: 0;
+  text-align: left;
+}
+.hope-section-topline .hope-section-heading > p:last-child {
+  margin-left: 0;
+}
+.hope-section-topline > .hope-text-link {
+  margin: 0 0 2.4rem;
+}
+.hope-events-carousel {
+  --hope-event-image-height: 15rem;
+  --hope-event-image-center: 7.5rem;
+  position: relative;
+  min-width: 0;
+}
+.hope-event-grid {
+  display: grid;
+  grid-auto-rows: 1fr;
+  grid-auto-columns: calc((100% - 2rem) / 3);
+  grid-auto-flow: column;
+  gap: 1rem;
+  overflow-x: auto;
+  margin-top: 1.5rem;
+  padding: 0.15rem 0 0.65rem;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-color: #91a8c1 transparent;
+  scrollbar-width: thin;
+}
+.hope-events-carousel.is-enhanced .hope-event-grid {
+  scrollbar-width: none;
+}
+.hope-events-carousel.is-enhanced .hope-event-grid::-webkit-scrollbar {
+  display: none;
+}
+.hope-event-grid::-webkit-scrollbar {
+  height: 0.45rem;
+}
+.hope-event-grid::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: transparent;
+}
+.hope-event-grid::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: #91a8c1;
+  background-clip: content-box;
+}
+.hope-event-grid::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.hope-event-grid:focus-visible {
+  outline: 3px solid var(--hope-ink);
+  outline-offset: 4px;
+}
+.hope-events-arrow {
+  position: absolute;
+  z-index: 2;
+  top: calc(1.65rem + var(--hope-event-image-center));
+  display: grid;
+  width: 2.85rem;
+  height: 2.85rem;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 1px solid var(--hope-line);
+  border-radius: 50%;
+  color: var(--hope-ink);
+  background: rgb(255 254 250 / 96%);
+  box-shadow: 0 0.35rem 1rem rgb(0 35 96 / 18%);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease,
+    opacity 150ms ease,
+    transform 150ms ease;
+}
+.hope-events-arrow svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+.hope-events-arrow-previous {
+  left: 0.75rem;
+}
+.hope-events-arrow-next {
+  right: 0.75rem;
+}
+.hope-events-arrow:hover:not(:disabled) {
+  border-color: var(--hope-ink);
+  color: var(--hope-white);
+  background: var(--hope-ink);
+  box-shadow: 0 0.45rem 1.15rem rgb(0 35 96 / 24%);
+  transform: translateY(-50%) scale(1.04);
+}
+.hope-events-arrow:disabled {
+  border-color: #dce6ef;
+  color: #70839a;
+  background: #edf4fa;
+  box-shadow: none;
+  opacity: 0.92;
+  cursor: default;
+}
+.hope-events-arrow:focus-visible {
+  outline: 3px solid var(--hope-gold);
+  outline-offset: 3px;
+}
+.hope-events-arrow[hidden] {
+  display: none !important;
+}
+.hope-event-card {
+  min-width: 0;
+  overflow: hidden;
+  border-color: #dce6ef;
+  background: #fffefa;
+  box-shadow: 0 0.65rem 1.8rem rgb(0 35 96 / 6%);
+  scroll-snap-align: start;
+}
+.hope-event-card-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+.hope-event-card-link:focus-visible {
+  outline: 3px solid var(--hope-ink);
+  outline-offset: -3px;
+}
+.hope-event-image-frame {
+  display: block;
+  width: 100%;
+  height: var(--hope-event-image-height);
+  overflow: hidden;
+  background: #e6f2f8;
+}
+.hope-event-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.hope-event-image-square {
+  object-position: center 80%;
+}
+.hope-event-card-copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.25rem;
+}
+.hope-event-status {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  color: #536780;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.hope-event-card h3 {
+  margin: 0;
+  color: var(--hope-ink);
+  font: 500 1.35rem/1.2 var(--hope-font);
+}
+.hope-event-card-copy > p {
+  margin: 0.7rem 0 1rem;
+  color: var(--hope-muted);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+.hope-event-more {
+  display: inline-flex;
+  margin-top: auto;
+  padding-top: 0.25rem;
+  gap: 0.35rem;
+  color: var(--hope-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.hope-events-live-link {
+  margin: 1.5rem 0 0;
+  text-align: right;
+}
+@media (max-width: 1024px) {
+  .hope-event-grid {
+    grid-auto-columns: calc((100% - 1rem) / 2);
+  }
+}
+@media (max-width: 760px) {
+  .hope-events-carousel {
+    --hope-event-image-height: 12rem;
+    --hope-event-image-center: 6rem;
+  }
+  .hope-event-grid {
+    grid-auto-columns: 88%;
+  }
+  .hope-events-arrow {
+    width: 2.55rem;
+    height: 2.55rem;
+  }
+  .hope-events-arrow-previous {
+    left: 0.55rem;
+  }
+  .hope-events-arrow-next {
+    right: 0.55rem;
+  }
+  .hope-events-live-link {
+    text-align: left;
+  }
+  .hope-section-topline {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+  }
+  .hope-section-topline .hope-section-heading {
+    margin-bottom: 1rem;
+  }
+  .hope-section-topline > .hope-text-link {
+    margin-bottom: 1rem;
+  }
+}

@@ -1,0 +1,91 @@
+.hope-care-page {
+  padding-top: clamp(3rem, 7vw, 6rem);
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+}
+
+.hope-care-page .hope-section-heading {
+  max-width: 48rem;
+}
+
+.hope-care-contact-card {
+  display: block;
+  width: min(100%, 52rem);
+  margin: 3rem auto 0;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid #cfe0ef;
+  border-radius: 1.25rem;
+  background: linear-gradient(115deg, #e8f4fb 0%, #f9fbfd 78%);
+  box-shadow: 0 1.25rem 3rem rgb(0 35 96 / 7%);
+}
+
+.hope-care-support-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  width: min(100%, 68rem);
+  margin: 3rem auto 0;
+}
+
+.hope-care-support-photo {
+  min-width: 0;
+  margin: 0;
+}
+
+.hope-care-support-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.25rem;
+}
+
+.hope-care-contact-card-with-photo {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.hope-care-contact-copy h3 {
+  margin: 0.35rem 0 0.55rem;
+  color: #062a63;
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.hope-care-contact-copy > p:not(.hope-card-kicker) {
+  max-width: 37rem;
+  margin: 0;
+  color: #405a78;
+  line-height: 1.65;
+}
+
+.hope-care-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 1.4rem;
+}
+
+.hope-care-page > .hope-center-link {
+  margin-top: 2rem;
+}
+
+@media (max-width: 600px) {
+  .hope-care-support-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hope-care-contact-card {
+    padding: 1.5rem;
+  }
+
+  .hope-care-contact-card-with-photo {
+    padding: 0;
+  }
+}

@@ -1,0 +1,161 @@
+.hope-footer {
+  padding: 4rem 6vw 1.3rem;
+  color: var(--hope-white);
+  background: var(--hope-ink);
+  font-family: var(--hope-font);
+}
+.hope-footer-top {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 2.5rem;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+.hope-footer-wordmark {
+  color: var(--hope-white);
+  font: 500 2rem/1.1 var(--hope-font);
+  text-decoration: none;
+}
+.hope-footer-wordmark span {
+  display: block;
+  font-size: 1.2rem;
+}
+.hope-footer-brand > p:not(.hope-footer-social-heading),
+.hope-footer-contact > p:last-child {
+  color: #d6e0da;
+}
+.hope-footer-social-heading {
+  margin: 1.1rem 0 0.45rem;
+  color: var(--hope-gold);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.hope-footer-social {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  max-width: 22rem;
+}
+.hope-footer-social a {
+  display: flex;
+  min-width: 0;
+  min-height: 3.1rem;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 0.8rem;
+  background: linear-gradient(135deg, rgb(255 255 255 / 9%), rgb(255 255 255 / 4%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 6%);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+.hope-footer-social a:hover {
+  transform: translateY(-2px);
+  border-color: rgb(244 189 25 / 58%);
+  background: rgb(255 255 255 / 12%);
+  box-shadow: 0 0.35rem 0.9rem rgb(0 0 0 / 14%);
+}
+.hope-footer-social-icon {
+  display: grid;
+  width: 1.85rem;
+  height: 1.85rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.55rem;
+  background: rgb(255 255 255 / 9%);
+}
+.hope-footer-social-icon svg {
+  display: block;
+  width: 1.4rem;
+  height: 1.4rem;
+}
+.hope-footer-heading {
+  margin: 0 0 0.8rem;
+  color: var(--hope-gold);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.hope-footer ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hope-footer a {
+  color: var(--hope-white);
+  font-size: 0.85rem;
+  text-underline-offset: 0.2em;
+}
+.hope-footer a:hover,
+.hope-footer a:focus-visible {
+  color: var(--hope-gold);
+}
+.hope-footer li a {
+  text-decoration: none;
+}
+.hope-footer-contact {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+}
+.hope-footer-contact address {
+  color: var(--hope-white);
+  font-style: normal;
+}
+.hope-footer-contact > p:last-child {
+  margin: 0.4rem 0 0;
+}
+.hope-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.8rem 2rem;
+  max-width: 1160px;
+  margin: 3rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(255 255 255 / 24%);
+  color: #d6e0da;
+  font-size: 0.75rem;
+}
+.hope-footer-bottom a {
+  font-size: inherit;
+}
+.hope-footer a:focus-visible {
+  outline: 3px solid var(--hope-gold);
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .hope-footer-top {
+    grid-template-columns: 1fr;
+    gap: 1.7rem;
+  }
+  .hope-footer ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 460px) {
+  .hope-footer ul {
+    grid-template-columns: 1fr;
+  }
+  .hope-footer-bottom {
+    flex-direction: column;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hope-footer-social a {
+    transition: none;
+  }
+}

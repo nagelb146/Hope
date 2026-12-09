@@ -1,0 +1,71 @@
+/* This Is Us YouTube card | Hope-scoped styles for Squarespace Custom CSS. */
+.hope-youtube-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  max-width: 60rem;
+  margin: 3rem auto 0;
+  padding: 1.25rem;
+  border: 1px solid var(--hope-line);
+  border-radius: 1.25rem;
+  color: var(--hope-ink);
+  background: #e6f2fa;
+  font-family: var(--hope-font);
+}
+
+.hope-sermon-art.hope-youtube-frame {
+  display: block;
+  min-height: 0;
+  transform: none;
+  color: inherit;
+  background: var(--hope-ink);
+  font-size: inherit;
+  line-height: normal;
+}
+
+.hope-youtube-card .hope-eyebrow {
+  margin: 0 0 0.6rem;
+  color: var(--hope-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.hope-youtube-card h3 {
+  margin: 0.2rem 0 0.6rem;
+  color: var(--hope-ink);
+  font-family: var(--hope-font);
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  line-height: 1.1;
+}
+
+.hope-youtube-card p:not(.hope-eyebrow) {
+  margin: 0 0 1rem;
+  color: var(--hope-muted);
+}
+
+.hope-youtube-card a {
+  color: var(--hope-ink);
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+.hope-youtube-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+}
+
+.hope-youtube-card a:focus-visible {
+  outline: 3px solid var(--hope-ink);
+  outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .hope-youtube-card {
+    grid-template-columns: 1fr;
+  }
+}

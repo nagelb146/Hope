@@ -1,0 +1,44 @@
+.hope-community-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 70rem;
+  margin: 2.5rem auto;
+}
+
+.hope-community-gallery figure {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--hope-line);
+  border-radius: 1rem;
+  background: var(--hope-white);
+}
+
+.hope-community-gallery img {
+  display: block;
+  width: 100%;
+  height: 14rem;
+  object-fit: cover;
+}
+
+.hope-community-gallery figcaption {
+  min-height: 3.2rem;
+  padding: 0.9rem 1rem;
+  color: var(--hope-muted);
+  font-size: 0.86rem;
+}
+
+@media (max-width: 980px) {
+  .hope-community-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .hope-community-gallery {
+    grid-template-columns: 1fr;
+  }
+}

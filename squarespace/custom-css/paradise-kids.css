@@ -1,0 +1,121 @@
+/* Paradise Kids | Hope-scoped styles for Squarespace Custom CSS. */
+.hope-ministry-layout {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  max-width: 68rem;
+  margin-inline: auto;
+}
+
+.hope-ministry-intro,
+.hope-ministry-contact {
+  display: grid;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.25rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--hope-line);
+  border-radius: 1rem;
+  background: var(--hope-white);
+}
+
+.hope-ministry-intro-with-art {
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 0.45fr);
+}
+
+.hope-ministry-intro .hope-eyebrow,
+.hope-ministry-program-heading .hope-eyebrow,
+.hope-ministry-contact .hope-eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--hope-theme-accent, var(--hope-ink));
+}
+
+.hope-ministry-intro h2,
+.hope-ministry-program-heading h2,
+.hope-ministry-contact h2 {
+  margin: 0;
+  color: var(--hope-ink);
+  font: 500 clamp(1.65rem, 3vw, 2.5rem) / 1.12 var(--hope-font);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.hope-ministry-intro-copy > p:not(.hope-eyebrow),
+.hope-ministry-contact p:last-child {
+  max-width: 54ch;
+  margin: 0.7rem 0 0;
+  color: var(--hope-muted);
+}
+
+.hope-ministry-intro-copy > .hope-text-link {
+  margin-top: 1rem;
+}
+
+.hope-ministry-intro-art {
+  display: grid;
+  height: clamp(10rem, 18vw, 13rem);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  padding: 1rem;
+  border-radius: 0.65rem;
+  color: var(--hope-theme-accent, var(--hope-ink));
+  background: var(--hope-theme-tint, var(--hope-paper));
+}
+
+.hope-ministry-intro-art img {
+  width: auto;
+  max-width: min(100%, 15rem);
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.hope-ministry-intro-icon {
+  display: grid;
+  width: 5rem;
+  height: 5rem;
+  place-items: center;
+  border: 1px solid var(--hope-line);
+  border-radius: 50%;
+  background: var(--hope-white);
+}
+
+.hope-ministry-intro-icon svg {
+  width: 2.75rem;
+  height: 2.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hope-ministry-intro-icon svg circle {
+  fill: currentColor;
+  stroke: none;
+}
+
+.hope-ministry-program-heading {
+  margin-bottom: 1.15rem;
+}
+
+.hope-ministry-contact {
+  grid-template-columns: minmax(0, 1fr) auto;
+  background: var(--hope-theme-tint, var(--hope-paper));
+}
+
+.hope-ministry-contact h2 {
+  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+}
+
+.hope-ministry-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.1rem;
+}
+
+@media (max-width: 760px) {
+  .hope-ministry-intro-with-art,
+  .hope-ministry-contact {
+    grid-template-columns: 1fr;
+  }
+}
