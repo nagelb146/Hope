@@ -1,0 +1,15 @@
+[
+  {
+    "name": "Karson Collins",
+    "title": "Lead Pastor",
+    "bio": "Karson serves as Lead Pastor at Hope Community Church Elyria.",
+    "phone": "(440) 316-9216"
+  },
+  {
+    "name": "Isaac Sturgill",
+    "title": "Creative Arts Director",
+    "bio": "Isaac manages the Sunday tech teams and leads creative arts at Hope.",
+    "image": "/images/isaac-sturgill.png",
+    "imageAlt": "Isaac Sturgill, Creative Arts Director."
+  }
+]
