@@ -1,5 +1,7 @@
 import events from "./events.json";
 
+export { events };
+
 // The CMS stores Eastern clock times as YYYY-MM-DDTHH:mm, without an offset.
 const easternClock = new Intl.DateTimeFormat("sv-SE", {
   timeZone: "America/New_York",
@@ -24,27 +26,10 @@ export function getEventBySlug(slug) {
   return events.find((event) => eventSlug(event) === slug);
 }
 
-function eventHasEnded(event, now) {
-  const end = event.endsAt > event.startsAt ? event.endsAt : event.startsAt.slice(0, 10) + "T23:59";
-  return end < now;
-}
-
-export function eventsInDisplayOrder(now = new Date()) {
-  const easternNow = easternClock.format(now).replace(" ", "T");
-  const upcoming = [];
-  const past = [];
-
-  for (const event of events) {
-    (eventHasEnded(event, easternNow) ? past : upcoming).push(event);
-  }
-
-  const byStart = (a, b) => a.startsAt.localeCompare(b.startsAt);
-  return [...upcoming.sort(byStart), ...past.sort((a, b) => byStart(b, a))];
-}
-
 export function eventStatus(event, now = new Date()) {
   const easternNow = easternClock.format(now).replace(" ", "T");
-  return eventHasEnded(event, easternNow) ? "Past event" : "Upcoming event";
+  const end = event.endsAt > event.startsAt ? event.endsAt : event.startsAt.slice(0, 10) + "T23:59";
+  return end < easternNow ? "Past event" : "Upcoming event";
 }
 
 function formatEventDateTime(event, formatter) {

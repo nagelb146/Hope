@@ -1,5 +1,5 @@
 import { allPages, pageContent } from "../pages/content.js";
-import { eventsInDisplayOrder, getEventBySlug } from "../data/events.js";
+import { events, getEventBySlug } from "../data/events.js";
 import { latestServiceVideos } from "../data/youtube-services.js";
 import { churchStaff } from "../data/staff.js";
 import { sundayServices } from "../data/worship.js";
@@ -232,7 +232,6 @@ function ministryCards() {
 }
 
 function eventCards() {
-  const events = eventsInDisplayOrder();
   if (events.length === 0) return '<p class="hope-center-link">No events are listed right now.</p>';
 
   return (

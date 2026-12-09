@@ -17,6 +17,7 @@ Pages CMS reads `.pages.yml` from the repository root. The config exposes event 
 2. Enter the event name and use the picker to choose the start date and time as it will be in Elyria. Add an end date and time if you know it.
 3. Write a short description and upload a poster or photo. If the poster has details that are missing from the event description, add them in **Poster description**.
 4. Add a venue, address, or registration link if needed. An address adds a directions link automatically.
-5. Save when the event is ready to share. GitHub Actions will publish it to the site after the build succeeds.
+5. Drag events into the order you want them to appear. The homepage and Events page both use this order.
+6. Save when the event is ready to share. GitHub Actions will publish it to the site after the build succeeds.
 
 Pages CMS saves each update as a Git commit; it does not publish independently or store a separate event database. See the [Pages CMS quick start](https://pagescms.org/docs/quick-start/) and [how publishing works](https://pagescms.org/docs/how-it-works/) for its GitHub workflow and editor access.
