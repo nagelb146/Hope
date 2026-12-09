@@ -297,8 +297,16 @@ function eventImageLayout(event) {
 
 function eventImageSource(image) {
   if (/^https?:\/\//i.test(image)) return image;
-  const path = image.startsWith("/") ? image.slice(1) : `images/${image}`;
-  return `${import.meta.env.BASE_URL}${path}`;
+
+  const normalized = String(image || "")
+    .replaceAll("\\", "/")
+    .trim();
+  const publicImagePath = normalized.match(/(?:^|\/)images\/(.+)$/i)?.[1];
+  const path =
+    publicImagePath ||
+    normalized.replace(/^\/+/, "").replace(/^(?:src\/assets\/|assets\/)?images\//i, "");
+
+  return `${import.meta.env.BASE_URL}images/${path}`;
 }
 
 export function EventCard({ event }) {
