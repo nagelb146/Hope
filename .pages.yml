@@ -1,6 +1,14 @@
 media:
-  input: src/assets/images
-  output: /images
+  - name: images
+    label: Images
+    input: src/assets/images
+    output: /images
+  - name: bulletins
+    label: Bulletin PDFs
+    input: src/assets/bulletins
+    output: /bulletins
+    extensions: [pdf]
+    rename: safe
 
 content:
   - name: events
@@ -103,3 +111,25 @@ content:
         pattern:
           regex: '^(?:(?:\+?1[ .-]?)?(?:\([0-9]{3}\)|[0-9]{3})[ .-]?[0-9]{3}[ .-]?[0-9]{4})?$'
           message: Enter a phone number with its area code, such as (440) 555-0123.
+  - name: weekly-bulletin
+    label: Weekly Bulletin
+    type: file
+    path: src/data/weekly-bulletin.json
+    operations:
+      delete: false
+    fields:
+      - name: date
+        label: Sunday date
+        type: date
+        required: true
+        default: ""
+        options:
+          format: yyyy-MM-dd
+      - name: pdf
+        label: Bulletin PDF
+        type: file
+        required: true
+        description: Upload or select the PDF for the date above.
+        options:
+          media: bulletins
+          extensions: [pdf]

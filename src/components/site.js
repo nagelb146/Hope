@@ -2,6 +2,7 @@ import { allPages, pageContent } from "../pages/content.js";
 import { events, getEventBySlug } from "../data/events.js";
 import { latestServiceVideos } from "../data/youtube-services.js";
 import churchStaff from "../data/staff.json";
+import weeklyBulletin from "../data/weekly-bulletin.json";
 import { sundayServices } from "../data/worship.js";
 import { beliefCards, carePageCards, waysToGive } from "../data/cards.js";
 import { ministryFeatures, ministryPages } from "../data/ministries.js";
@@ -477,6 +478,25 @@ function placeholderPanel(title, body, action = "") {
   );
 }
 
+function weeklyBulletinSection() {
+  const { date, pdf } = weeklyBulletin;
+  const issueDate = new Date(`${date}T00:00:00Z`);
+  const hasBulletin =
+    /^\/bulletins\/[^?#\\]+\.pdf$/i.test(pdf) && Number.isFinite(issueDate.getTime());
+  const dateLabel = hasBulletin
+    ? new Intl.DateTimeFormat("en-US", { dateStyle: "full", timeZone: "UTC" }).format(issueDate)
+    : "Bulletin coming soon";
+  const action = hasBulletin
+    ? `<a class="hope-button" href="${escapeHtml(pdf)}" target="_blank" rel="noopener noreferrer">Open bulletin (PDF) <span aria-hidden="true">↗</span></a>`
+    : `<a class="hope-text-link" href="mailto:${churchOfficeEmail}">Ask the church office for this week’s bulletin</a>`;
+
+  return (
+    '<section class="hope-section hope-prose-section">' +
+    sectionHeading("Weekly bulletin", dateLabel) +
+    `<p class="hope-center-link">${action}</p></section>`
+  );
+}
+
 function homePage() {
   return (
     '<main id="main-content" class="hope-home">' +
@@ -629,19 +649,7 @@ function pageSpecificContent(slug) {
         "</section>"
       );
     case "weekly-bulletin":
-      return (
-        '<section class="hope-section hope-prose-section">' +
-        sectionHeading(
-          "This week",
-          "Weekly bulletin",
-          "Service notes, church news, and ways to take part in the life of the congregation.",
-        ) +
-        placeholderPanel(
-          "Current bulletin link pending",
-          "The current PDF or bulletin collection will be connected when the church confirms its preferred publication link.",
-        ) +
-        '<p class="hope-center-link"><a href="mailto:church@hopeelyria.org">Ask the church office for this week’s bulletin</a></p></section>'
-      );
+      return weeklyBulletinSection();
     case "contact-us":
       return (
         '<section class="hope-section hope-prose-section">' + demoForm("contact") + "</section>"

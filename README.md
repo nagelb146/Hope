@@ -29,9 +29,11 @@ Reusable React components are in `src/components/react-components.jsx`. The exis
 - `src/assets/` contains the church logos, photos, and event images.
 - `pages/` contains Vite HTML entry points for the website routes.
 
-Use Pages CMS to edit [events](docs/events-cms.md) and staff. The event records in `src/data/events.json` drive both the event cards and detail pages.
+Use Pages CMS to edit [events](docs/events-cms.md), staff, and the weekly bulletin. The event records in `src/data/events.json` drive both the event cards and detail pages.
 
 In **Staff**, add or edit a profile, drag it into the order you want, and save. Only the name and role are required. A missing portrait uses the person icon, and a missing email directs visitors to the church office. The staff records are in `src/data/staff.json`.
+
+In **Weekly Bulletin**, pick the Sunday date, upload or select that week's PDF, and save. The website shows the issue selected in this form. Use a filename that includes the date so staff can tell the PDFs apart in the media library.
 
 ## Current limits
 
