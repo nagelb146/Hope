@@ -15,9 +15,24 @@ const siteBaseUrl = import.meta.env?.BASE_URL || "/";
 export function prefixRootUrls(markup) {
   if (siteBaseUrl === "/") return markup;
 
-  return markup.replace(/\b(?:href|src|poster|action)=["']\/(?!\/)/gi, (attribute) => {
-    return attribute.slice(0, -1) + siteBaseUrl;
-  });
+  const basePath = siteBaseUrl.replace(/\/+$/, "");
+  const basePrefix = `${basePath}/`;
+
+  return markup.replace(
+    /\b(href|src|poster|action)=(["'])\/(?!\/)([^"']*)\2/gi,
+    (attribute, name, quote, path) => {
+      const rootPath = `/${path}`;
+      const alreadyPrefixed =
+        rootPath === basePath ||
+        rootPath.startsWith(basePrefix) ||
+        rootPath.startsWith(`${basePath}?`) ||
+        rootPath.startsWith(`${basePath}#`);
+
+      return alreadyPrefixed
+        ? attribute
+        : `${name}=${quote}${basePath}${rootPath}${quote}`;
+    },
+  );
 }
 
 export function stripSiteBase(pathname) {
