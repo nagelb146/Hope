@@ -53,5 +53,17 @@
     "imageShape": "wide",
     "imageAlt": "4",
     "registrationLabel": "Register here"
+  },
+  {
+    "slug": "nagel-bash",
+    "title": "nagels bash",
+    "dateTime": "2026-12-09",
+    "startTime": "3",
+    "time": "3",
+    "description": "3333",
+    "image": "/images/community-service-banner.jpg",
+    "imageShape": "wide",
+    "imageAlt": "sdfgsdf",
+    "registrationLabel": "Register here"
   }
 ]
