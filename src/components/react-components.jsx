@@ -1,6 +1,12 @@
 import { allPages, pageContent } from "../pages/content.js";
 import { churchOfficeEmail, churchOfficePhone, churchOfficeTel } from "../data/contact.js";
-import { eventDateLabel, eventSlug, eventStatus, eventTimeLabel } from "../data/events.js";
+import {
+  eventDateLabel,
+  eventRegistrationLink,
+  eventSlug,
+  eventStatus,
+  eventTimeLabel,
+} from "../data/events.js";
 
 export function SectionHeading({ eyebrow, title, copy = "", className = "", titleId = "" }) {
   const classes = ["hope-section-heading", className].filter(Boolean).join(" ");
@@ -345,10 +351,13 @@ export function EventCard({ event }) {
 export function EventDetailCard({ event, eventsHref, officeEmail }) {
   const { width, height } = eventImageLayout(event);
   const square = width / height >= 0.9 && width / height <= 1.1;
-  const venue = [event.location, event.address].filter(Boolean).join(", ");
-  const directionsUrl = event.address
-    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue)}`
+  const location = event.location?.trim();
+  const address = event.address?.trim();
+  const venue = [location, address].filter(Boolean).join(", ");
+  const directionsUrl = address
+    ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(venue)}`
     : "";
+  const registrationUrl = eventRegistrationLink(event.registrationUrl);
   return (
     <>
       <a className="hope-event-back" href={eventsHref}>
@@ -396,27 +405,23 @@ export function EventDetailCard({ event, eventsHref, officeEmail }) {
                       rel="noopener noreferrer"
                       aria-label={`Get directions to ${venue}`}
                     >
-                      {event.location}
-                      {event.address ? (
-                        <>
-                          {event.location ? <br /> : null}
-                          <span>{event.address}</span>
-                        </>
-                      ) : null}{" "}
+                      {location}
+                      {location ? <br /> : null}
+                      <span>{address}</span>{" "}
                       <span aria-hidden="true">↗</span>
                     </a>
                   ) : (
-                    event.location
+                    location
                   )}
                 </dd>
               </div>
             ) : null}
           </dl>
           <div className="hope-event-detail-actions">
-            {event.registrationUrl ? (
+            {registrationUrl ? (
               <a
                 className="hope-button"
-                href={event.registrationUrl}
+                href={registrationUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >

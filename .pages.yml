@@ -46,9 +46,17 @@ content:
       - name: address
         label: Address (optional)
         type: string
+        description: "Enter the street, city, state, and ZIP for directions. For a landmark, enter its name under Venue and its city and state here."
+        pattern:
+          regex: '^(?:(?!.*://)(?![ \t]*[Ww]{3}\.)[ \t]*\S[^\r\n]*)?$'
+          message: Enter the address as text, such as 312 3rd St, Elyria, OH 44035.
       - name: registrationUrl
         label: Registration link (optional)
         type: string
+        description: Paste the public link people use to sign up. Open it in a private window to check that visitors can use it.
+        pattern:
+          regex: '^(?:https?://(?:[A-Za-z0-9-]+\.)+[A-Za-z0-9-]+(?::[0-9]{1,5})?(?:[/?#][^\s\\]*)?)?$'
+          message: Paste a full link starting with https:// or http://, or leave this blank.
       - name: slug
         type: string
         hidden: true

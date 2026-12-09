@@ -26,6 +26,18 @@ export function getEventBySlug(slug) {
   return events.find((event) => eventSlug(event) === slug);
 }
 
+export function eventRegistrationLink(value) {
+  const link = typeof value === "string" ? value.trim() : "";
+  if (!/^https?:\/\/[^\s\\]+$/i.test(link)) return "";
+
+  try {
+    const url = new URL(link);
+    return url.hostname.includes(".") && !url.username && !url.password ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
 export function eventStatus(event, now = new Date()) {
   const easternNow = easternClock.format(now).replace(" ", "T");
   const end = event.endsAt > event.startsAt ? event.endsAt : event.startsAt.slice(0, 10) + "T23:59";

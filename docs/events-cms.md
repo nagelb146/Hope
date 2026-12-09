@@ -16,7 +16,7 @@ Pages CMS reads `.pages.yml` from the repository root. The config exposes event 
 1. In **Events**, add an item to the event list.
 2. Enter the event name and use the picker to choose the start date and time as it will be in Elyria. Add an end date and time if you know it.
 3. Write a short description and upload a poster or photo. If the poster has details that are missing from the event description, add them in **Poster description**.
-4. Add a venue, address, or registration link if needed. An address adds a directions link automatically.
+4. Add a venue, address, or registration link if needed. Enter the address as text to add a Google Maps directions link. For a landmark like Ely Square, enter the name as the venue and the city and state as the address. Paste the full registration link and open it in a private browser window to confirm visitors can sign up.
 5. Drag events into the order you want them to appear. The homepage and Events page both use this order.
 6. Save when the event is ready to share. GitHub Actions will publish it to the site after the build succeeds.
 
