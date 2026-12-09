@@ -11,7 +11,7 @@
   opacity: 1;
   visibility: visible;
   transition-property: opacity, visibility;
-  transition-duration: 800ms;
+  transition-duration: 1600ms;
   transition-timing-function: ease;
 }
 

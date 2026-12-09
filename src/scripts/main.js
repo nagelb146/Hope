@@ -111,11 +111,20 @@ if (root) {
 
 const loadingMask = document.querySelector("#hope-loading-mask");
 if (loadingMask && renderedRoute) {
-  loadingMask.classList.add("is-hiding");
-  loadingMask.setAttribute("aria-hidden", "true");
-  Promise.allSettled(loadingMask.getAnimations().map((animation) => animation.finished)).then(() =>
-    loadingMask.remove(),
-  );
+  const minimumLoadingMs = 600;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const remainingMs = reducedMotion ? 0 : Math.max(0, minimumLoadingMs - performance.now());
+
+  function hideLoadingMask() {
+    loadingMask.classList.add("is-hiding");
+    loadingMask.setAttribute("aria-hidden", "true");
+    Promise.allSettled(loadingMask.getAnimations().map((animation) => animation.finished)).then(() =>
+      loadingMask.remove(),
+    );
+  }
+
+  if (remainingMs > 0) window.setTimeout(hideLoadingMask, remainingMs);
+  else hideLoadingMask();
 }
 
 document.addEventListener("click", (event) => {
