@@ -113,7 +113,9 @@ const loadingMask = document.querySelector("#hope-loading-mask");
 if (loadingMask && renderedRoute) {
   loadingMask.classList.add("is-hiding");
   loadingMask.setAttribute("aria-hidden", "true");
-  window.setTimeout(() => loadingMask.remove(), 450);
+  Promise.allSettled(loadingMask.getAnimations().map((animation) => animation.finished)).then(() =>
+    loadingMask.remove(),
+  );
 }
 
 document.addEventListener("click", (event) => {

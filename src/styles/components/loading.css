@@ -10,9 +10,9 @@
   backdrop-filter: blur(8px);
   opacity: 1;
   visibility: visible;
-  transition:
-    opacity 400ms ease,
-    visibility 400ms ease;
+  transition-property: opacity, visibility;
+  transition-duration: 800ms;
+  transition-timing-function: ease;
 }
 
 .hope-loading-mask.is-hiding {
