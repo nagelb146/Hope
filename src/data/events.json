@@ -41,5 +41,17 @@
     "location": "Hope Community Church",
     "address": "312 3rd St, Elyria, OH 44035",
     "directionsUrl": "https://maps.google.com/?q=312+3rd+St,+Elyria,+OH+44035"
+  },
+  {
+    "slug": "test",
+    "title": "test",
+    "dateTime": "2026-12-09",
+    "startTime": "723",
+    "time": "3",
+    "description": "3",
+    "image": "/images/event-festival-of-lights.webp",
+    "imageShape": "wide",
+    "imageAlt": "4",
+    "registrationLabel": "Register here"
   }
 ]
