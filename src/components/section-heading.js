@@ -1,12 +1,6 @@
-import { escapeHtml } from "./html.js";
+import { SectionHeading } from "./react-components.jsx";
+import { renderReact } from "./render-react.js";
 
-export function sectionHeading(eyebrow, title, copy = "", { className = "", titleId = "" } = {}) {
-  const classes = ["hope-section-heading", className].filter(Boolean).map(escapeHtml).join(" ");
-  const headingId = titleId ? ` id="${escapeHtml(titleId)}"` : "";
-
-  return `<div class="${classes}">
-    <p class="hope-eyebrow">${escapeHtml(eyebrow)}</p>
-    <h2${headingId}>${escapeHtml(title)}</h2>
-    ${copy ? `<p>${escapeHtml(copy)}</p>` : ""}
-  </div>`;
+export function sectionHeading(eyebrow, title, copy = "", options = {}) {
+  return renderReact(SectionHeading, { eyebrow, title, copy, ...options });
 }

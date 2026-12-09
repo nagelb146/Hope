@@ -1,22 +1,14 @@
 import { allPages, pageContent } from "../pages/content.js";
-import {
-  churchEvents,
-  getEventBySlug,
-  sortEventsByDateAndTime,
-} from "../data/events.js";
+import { churchEvents, getEventBySlug, sortEventsByDateAndTime } from "../data/events.js";
 import { latestServiceVideos } from "../data/youtube-services.js";
 import { churchStaff } from "../data/staff.js";
 import { sundayServices } from "../data/worship.js";
 import { beliefCards, carePageCards, waysToGive } from "../data/cards.js";
 import { ministryFeatures, ministryPages } from "../data/ministries.js";
 import { churchOfficeEmail, churchOfficePhone, churchOfficeTel } from "../data/contact.js";
-import {
-  careContactCard,
-  informationCardGrid,
-  staffProfileCard,
-} from "./cards.js";
+import { careContactCard, informationCardGrid, staffProfileCard } from "./cards.js";
 import { eventCard, eventDetailCard } from "./event-cards.js";
-import { ministryIntro, ministryPage } from "./ministry-page.js";
+import { ministryPage } from "./ministry-page.js";
 import { escapeHtml } from "./html.js";
 import { sectionHeading } from "./section-heading.js";
 
@@ -36,7 +28,7 @@ const youtubeLatestLivestreamUrl =
   "?playsinline=1&rel=0";
 const join = (items) => items.join("");
 
-export function youtubeStreamsCard() {
+function youtubeStreamsCard() {
   return (
     '<section class="hope-youtube-card" id="hope-youtube-latest" aria-label="Latest worship service video"><div class="hope-youtube-frame"><iframe src="' +
     youtubeLatestLivestreamUrl +
@@ -48,7 +40,7 @@ export function youtubeStreamsCard() {
   );
 }
 
-export function podcastPlatformLinks() {
+function podcastPlatformLinks() {
   const platforms = [
     ["YouTube", youtubePodcastsUrl, "youtube", "Listen on"],
     ["Spotify", spotifyPodcastsUrl, "spotify", "Listen on"],
@@ -83,13 +75,13 @@ export function podcastPlatformLinks() {
   );
 }
 
-export function announcement() {
+function announcement() {
   return '<aside class="hope-announcement" aria-label="Church welcome"><p><span class="hope-announcement-mark" aria-hidden="true">✦</span> All are welcome here</p><button class="hope-announcement-close" type="button" aria-label="Dismiss announcement">×</button></aside>';
 }
 
-export function header(currentSlug) {
+function header(currentSlug) {
   const currentPage = currentSlug ? pageHref(currentSlug) : null;
-  const currentAttribute = (href) => href === currentPage ? ' aria-current="page"' : "";
+  const currentAttribute = (href) => (href === currentPage ? ' aria-current="page"' : "");
   const careItems = [
     ["Request Care", pageHref("request-care")],
     ["Prayer Requests", pageHref("prayer-requests")],
@@ -128,7 +120,7 @@ export function header(currentSlug) {
   );
 }
 
-export function homeHero() {
+function homeHero() {
   return (
     '<section class="hope-hero" aria-labelledby="hope-hero-title"><img class="hope-hero-backdrop" src="/images/hope-elyria-building-front.jpg" width="1080" height="720" alt="" fetchpriority="high" aria-hidden="true"><div class="hope-hero-copy"><p class="hope-eyebrow">A place to belong in Elyria</p><h1 id="hope-hero-title">Find hope.<br><em>Grow together.</em></h1><p class="hope-hero-lede">Come as you are. Connect with God, one another, and the community we call home.</p><div class="hope-button-row"><a class="hope-button" href="' +
     pageHref("plan-your-visit") +
@@ -140,7 +132,7 @@ export function homeHero() {
   );
 }
 
-export function communityPhotoGallery() {
+function communityPhotoGallery() {
   return '<section class="hope-community-gallery" aria-label="Photos from Hope Community Church"><figure><img src="/images/hope-community-message.webp" width="1500" height="1000" loading="lazy" alt="A pastor shares a message at the lectern while the congregation listens."><figcaption>Listening and growing together</figcaption></figure><figure><img src="/images/hope-elyria-sanctuary-worship.jpg" width="960" height="720" loading="lazy" alt="The sanctuary filled for worship, with the choir gathered near the altar."><figcaption>A community gathered in worship</figcaption></figure><figure><img src="/images/hope-sanctuary.webp" width="1500" height="1000" loading="lazy" alt="Stained glass windows brighten the sanctuary."><figcaption>A place to gather and worship</figcaption></figure></section>';
 }
 
@@ -168,7 +160,9 @@ function latestServiceVideoGrid() {
   return (
     '<div class="hope-service-video-grid" role="group" aria-label="Recent worship service recordings">' +
     sundayServices
-      .map(({ key, name, time }) => serviceVideoMarkup(key, time + " AM " + name.toLowerCase() + " service"))
+      .map(({ key, name, time }) =>
+        serviceVideoMarkup(key, time + " AM " + name.toLowerCase() + " service"),
+      )
       .join("") +
     "</div>"
   );
@@ -190,7 +184,7 @@ function staffDirectory() {
   );
 }
 
-export function serviceTimes({ includeLatestVideos = false, onVisitPage = false } = {}) {
+function serviceTimes({ includeLatestVideos = false, onVisitPage = false } = {}) {
   const expectationsHref = (onVisitPage ? "" : pageHref("plan-your-visit")) + "#what-to-expect";
   const latestVideos = includeLatestVideos
     ? latestServiceVideoGrid() +
@@ -229,18 +223,16 @@ export function serviceTimes({ includeLatestVideos = false, onVisitPage = false 
       { compact: true, label: "Worship services" },
     ) +
     latestVideos +
-    '</section>'
+    "</section>"
   );
 }
 
-export function ministryCards() {
+function ministryCards() {
   return informationCardGrid(ministryFeatures, { label: "Ministries and events" });
 }
 
-export function eventCards({ includeTestEvents = true } = {}) {
-  const events = includeTestEvents
-    ? churchEvents
-    : churchEvents.filter((event) => !event.testOnly);
+function eventCards({ includeTestEvents = true } = {}) {
+  const events = includeTestEvents ? churchEvents : churchEvents.filter((event) => !event.testOnly);
   return (
     '<div class="hope-events-carousel" data-hope-events-carousel><button class="hope-events-arrow hope-events-arrow-previous" type="button" data-hope-events-previous aria-label="Show previous events" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14 5-7 7 7 7"></path></svg></button><div class="hope-event-grid" role="region" aria-label="Church events. Use the arrow buttons or arrow keys to browse." tabindex="0">' +
     sortEventsByDateAndTime(events).map(eventCard).join("") +
@@ -268,31 +260,7 @@ function eventDetailPage(eventSlug) {
   </main>`;
 }
 
-export function eventDetailTemplate() {
-  const exampleEvent = {
-    title: "Event title",
-    description: "Add one or two welcoming sentences about the event and who is invited.",
-    dateTime: "2027-01-01",
-    time: "Start–end time",
-    location: "Venue name",
-    address: "Street address, City, State ZIP",
-    directionsUrl: "PASTE_DIRECTIONS_URL",
-    registrationUrl: "PASTE_EVENT_REGISTRATION_URL",
-    image: "event-festival-of-lights.webp",
-    imageWidth: 1000,
-    imageHeight: 563,
-    imageAlt: "Replace with a brief description of the event image.",
-  };
-
-  return eventDetailCard(exampleEvent, {
-    eventsHref: "/events",
-    officeEmail: churchOfficeEmail,
-    dateLabel: "Day, Month Date, Year",
-    status: "Upcoming event",
-  });
-}
-
-export function eventsTeaser({ includeTestEvents = true } = {}) {
+function eventsTeaser({ includeTestEvents = true } = {}) {
   return (
     '<section class="hope-section hope-section-tint" aria-label="Upcoming and past events"><div class="hope-section-topline">' +
     sectionHeading(
@@ -311,39 +279,11 @@ export function eventsTeaser({ includeTestEvents = true } = {}) {
   );
 }
 
-export function sermonTeaser() {
-  return (
-    '<section class="hope-section hope-sermon-section" id="hope-youtube-latest" aria-labelledby="hope-sermon-title"><div class="hope-sermon-art hope-youtube-frame"><iframe src="' +
-    youtubeLatestLivestreamUrl +
-    '" title="Latest traditional worship service" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="hope-sermon-copy"><p class="hope-eyebrow">This Is Us</p><h2 id="hope-sermon-title">Worship, stories, and life together.</h2><p>Watch the latest 11:15 AM service here. If the embedded player is unavailable, open the livestream on YouTube.</p><div class="hope-youtube-links"><a class="hope-button" href="' +
-    youtubeVideoUrl +
-    '" target="_blank" rel="noopener noreferrer">Watch this service on YouTube <span aria-hidden="true">&nearr;</span></a><a class="hope-text-link" href="' +
-    youtubeStreamsUrl +
-    '" target="_blank" rel="noopener noreferrer">Browse all streams <span aria-hidden="true">&nearr;</span></a></div></div></section>'
-  );
+function givingIntroduction() {
+  return '<div class="hope-giving-intro"><div class="hope-giving-intro-copy"><p class="hope-eyebrow">Generosity</p><h2>Love first.</h2><p>Your generosity helps make this life together possible in Elyria.</p></div><figure><img src="/images/giving-offering.jpg" width="1400" height="2100" alt="A worshipper places an offering in the church collection plate." loading="lazy"><figcaption>Giving shared during worship. <a href="https://www.pexels.com/photo/church-donation-ceremony-with-offering-plate-34622830/" target="_blank" rel="noopener noreferrer">Photo by Caleb Oquendo on Pexels</a></figcaption></figure></div>';
 }
 
-export function kidsTeaser() {
-  return ministryIntro(ministryPages["childrens-ministry"], {
-    href: pageHref("childrens-ministry"),
-    label: "Discover Paradise Kids",
-  });
-}
-
-export function outreachTeaser() {
-  return ministryIntro(ministryPages["community-service"], {
-    href: pageHref("community-service"),
-    label: "Explore ways to serve",
-  });
-}
-
-export function givingIntroduction() {
-  return (
-    '<div class="hope-giving-intro"><div class="hope-giving-intro-copy"><p class="hope-eyebrow">Generosity</p><h2>Love first.</h2><p>Your generosity helps make this life together possible in Elyria.</p></div><figure><img src="/images/giving-offering.jpg" width="1400" height="2100" alt="A worshipper places an offering in the church collection plate." loading="lazy"><figcaption>Giving shared during worship. <a href="https://www.pexels.com/photo/church-donation-ceremony-with-offering-plate-34622830/" target="_blank" rel="noopener noreferrer">Photo by Caleb Oquendo on Pexels</a></figcaption></figure></div>'
-  );
-}
-
-export function givingOptions() {
+function givingOptions() {
   return informationCardGrid(waysToGive, { compact: true, label: "Ways to give" });
 }
 
@@ -360,9 +300,11 @@ function locationDetailsCard({ compact = false } = {}) {
   );
 }
 
-export function locationBlock({ title = "We saved you a seat." } = {}) {
+function locationBlock({ title = "We saved you a seat." } = {}) {
   return (
-    '<section class="hope-section hope-visit-section" aria-labelledby="hope-visit-title"><div class="hope-visit-copy"><p class="hope-eyebrow">Find your way to Hope</p><h2 id="hope-visit-title">' + escapeHtml(title) + '</h2><p>Join us in the heart of Elyria. We look forward to meeting you.</p><a class="hope-button" href="' +
+    '<section class="hope-section hope-visit-section" aria-labelledby="hope-visit-title"><div class="hope-visit-copy"><p class="hope-eyebrow">Find your way to Hope</p><h2 id="hope-visit-title">' +
+    escapeHtml(title) +
+    '</h2><p>Join us in the heart of Elyria. We look forward to meeting you.</p><a class="hope-button" href="' +
     pageHref("plan-your-visit") +
     '">Plan your visit <span aria-hidden="true">↗</span></a></div>' +
     locationDetailsCard() +
@@ -370,7 +312,7 @@ export function locationBlock({ title = "We saved you a seat." } = {}) {
   );
 }
 
-export function faqSection() {
+function faqSection() {
   const serviceDetails = sundayServices
     .map(
       ({ name, time, location, description }) =>
@@ -406,7 +348,7 @@ export function faqSection() {
   );
 }
 
-export function demoForm(kind = "contact") {
+function demoForm(kind = "contact") {
   const form = {
     contact: {
       id: "hope-connect-form",
@@ -462,10 +404,6 @@ export function demoForm(kind = "contact") {
     </form>`;
 }
 
-export function formIntro() {
-  return '<section class="hope-form-intro"><p class="hope-eyebrow">Connect with us</p><h2>We would love to hear from you.</h2><p>Questions, visit details, and prayer requests are welcome. Add a native Squarespace Form Block below this introduction to receive submissions.</p></section>';
-}
-
 function footerSocialLinks() {
   const socials = [
     [
@@ -488,11 +426,7 @@ function footerSocialLinks() {
       spotifyPodcastsUrl,
       '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="#1db954"></circle><path d="M6.2 9.2c3.9-1.2 8.3-.6 11.5 1.2M7 12.1c3.1-.9 6.8-.4 9.4 1M7.8 14.9c2.4-.7 5.2-.3 7.4.9" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="1.5"></path></svg>',
     ],
-    [
-      "Apple Podcasts",
-      applePodcastsUrl,
-      applePodcastsIcon,
-    ],
+    ["Apple Podcasts", applePodcastsUrl, applePodcastsIcon],
   ];
 
   return socials
@@ -504,14 +438,14 @@ function footerSocialLinks() {
         name +
         '"><span class="hope-footer-social-icon">' +
         icon +
-        '</span><span>' +
+        "</span><span>" +
         name +
         "</span></a>",
     )
     .join("");
 }
 
-export function footer() {
+function footer() {
   const footerPages = [
     ["About Us", pageHref("about-us")],
     ["Our Beliefs", pageHref("our-beliefs")],
@@ -563,7 +497,7 @@ function homePage() {
   );
 }
 
-export function umcHeritageSection() {
+function umcHeritageSection() {
   return `<section class="hope-umc-heritage" aria-labelledby="hope-umc-heritage-title">
     <div class="hope-umc-heritage-copy">
       <p class="hope-eyebrow">Our United Methodist roots</p>
@@ -719,9 +653,7 @@ function pageSpecificContent(slug) {
       );
     case "contact-us":
       return (
-        '<section class="hope-section hope-prose-section">' +
-        demoForm("contact") +
-        "</section>"
+        '<section class="hope-section hope-prose-section">' + demoForm("contact") + "</section>"
       );
     default:
       return (
@@ -755,13 +687,14 @@ function interiorPage(slug) {
       escapeHtml(page.imageAlt) +
       '" loading="eager" fetchpriority="high">'
     : "";
-  const heroCredit = page.imageSource && page.imageCredit
-    ? '<a class="hope-page-hero-credit" href="' +
-      escapeHtml(page.imageSource) +
-      '" target="_blank" rel="noopener noreferrer">Photo: ' +
-      escapeHtml(page.imageCredit) +
-      ' / Pexels</a>'
-    : "";
+  const heroCredit =
+    page.imageSource && page.imageCredit
+      ? '<a class="hope-page-hero-credit" href="' +
+        escapeHtml(page.imageSource) +
+        '" target="_blank" rel="noopener noreferrer">Photo: ' +
+        escapeHtml(page.imageCredit) +
+        " / Pexels</a>"
+      : "";
   const heroCopy =
     '<div class="hope-page-hero-inner"><p class="hope-eyebrow">' +
     page.eyebrow +
@@ -803,189 +736,3 @@ export function renderSite(slug = "home", { eventSlug } = {}) {
     "</div>"
   );
 }
-
-export const exportableComponents = [
-  {
-    name: "announcement",
-    label: "Announcement banner",
-    markup: announcement,
-    css: "components/announcement.css",
-    native:
-      "Squarespace announcement bars are a good native option for frequently changed notices.",
-  },
-  {
-    name: "header",
-    label: "Accessible header and navigation",
-    markup: header,
-    css: "components/header.css",
-    js: "header-injection.js",
-    native:
-      "Use native Squarespace site navigation when possible; this snippet is for the custom branded treatment.",
-  },
-  {
-    name: "homepage-hero",
-    label: "Homepage welcome hero",
-    markup: homeHero,
-    css: "components/hero.css",
-    js: "hero-background-video.js",
-    native:
-      "Use native text blocks for the welcome copy and a native video or image block for the right-side media. Set the church exterior as the video's poster image. The optional injection file powers the local HLS preview.",
-  },
-  {
-    name: "community-photo-gallery",
-    label: "Hope community photo gallery",
-    markup: communityPhotoGallery,
-    css: "components/photo-gallery.css",
-    native:
-      "Use native Squarespace Gallery or Image Blocks when staff need to manage the photos and captions.",
-  },
-  {
-    name: "united-methodist-heritage",
-    label: "United Methodist heritage",
-    markup: umcHeritageSection,
-    css: "components/umc-heritage.css",
-    native:
-      "Use a native Video Block, heading, text, and link blocks for an editable introduction to United Methodist history and mission.",
-  },
-  {
-    name: "service-times",
-    label: "Sunday service times",
-    markup: () => serviceTimes({ includeLatestVideos: true }),
-    css: "components/services.css",
-    native:
-      "Service video embeds refresh from Hope's public YouTube feed before local dev, build, and Squarespace export. Squarespace uses the exported video snapshot; native text and Video Blocks are available if staff prefer manual updates.",
-  },
-  {
-    name: "upcoming-events",
-    label: "Upcoming events",
-    markup: () => eventsTeaser({ includeTestEvents: false }),
-    css: "components/event-carousel.css",
-    js: "event-carousel.js",
-    native: "Prefer an Events collection with a Summary Block for automatically updated events.",
-  },
-  {
-    name: "event-cards",
-    label: "Hope event cards",
-    markup: () => eventCards({ includeTestEvents: false }),
-    css: "components/event-carousel.css",
-    js: "event-carousel.js",
-    native:
-      "Use a native Squarespace Events collection or Summary Block so event dates and listings stay editable and current.",
-  },
-  {
-    name: "event-detail",
-    label: "Reusable event detail page",
-    markup: eventDetailTemplate,
-    css: "components/event-detail.css",
-    native:
-      "Duplicate a Squarespace page for each event and replace the poster, event copy, date, time, venue, registration, and directions. Native Events pages are another good option when available.",
-  },
-  {
-    name: "ministry-feature-cards",
-    label: "Ministry and events feature cards",
-    markup: ministryCards,
-    css: "components/cards.css",
-    native:
-      "Use native image, text, and button blocks when staff need to edit these destination cards.",
-  },
-  {
-    name: "latest-service-videos",
-    label: "Latest 9:45 AM and 11:15 AM services",
-    markup: latestServiceVideoGrid,
-    css: "components/services.css",
-    native:
-      "Use two native Squarespace Video or YouTube blocks, labeled 9:45 AM and 11:15 AM, when staff prefer to update each recording manually.",
-  },
-  {
-    name: "latest-sermon",
-    label: "Latest sermon",
-    markup: sermonTeaser,
-    css: "components/sermon-teaser.css",
-    native:
-      "This component embeds Hope's selected livestream in a YouTube player and includes a direct watch link. Update its video ID when a new stream is published, or use a native Video Block to select a fixed video.",
-  },
-  {
-    name: "podcast-platforms",
-    label: "Podcast platform links",
-    markup: podcastPlatformLinks,
-    css: "components/podcast-platforms.css",
-    native:
-      "Use native Squarespace Button Blocks for each platform so staff can update the listening links without code.",
-  },
-  {
-    name: "youtube-streams",
-    label: "This Is Us YouTube card",
-    markup: youtubeStreamsCard,
-    css: "components/youtube-streams.css",
-    native:
-      "This card embeds Hope's selected livestream and links to its YouTube watch page and streams channel. Update its video ID when a new stream is published, or use a native Video Block to select a fixed video. Keep podcast platform links in the separate Listen section on the Watch & Listen page.",
-  },
-  {
-    name: "paradise-kids",
-    label: "Paradise Kids",
-    markup: kidsTeaser,
-    css: "components/ministries.css",
-    native: "Use native image and text blocks when the ministry team needs to edit copy.",
-  },
-  {
-    name: "staff-directory",
-    label: "Pastors and staff directory",
-    markup: staffDirectory,
-    css: "components/staff.css",
-    native:
-      "Create one Squarespace profile group per staff member with their portrait, title, short bio, and email button.",
-  },
-  {
-    name: "community-outreach",
-    label: "Community outreach",
-    markup: outreachTeaser,
-    css: "components/ministries.css",
-    native:
-      "Native text, image, and button blocks are recommended for evolving service opportunities.",
-  },
-  {
-    name: "giving-introduction",
-    label: "Giving introduction",
-    markup: givingIntroduction,
-    css: "components/resources.css",
-    native:
-      "Use a native image block, heading, and text block so church staff can update the photo and generosity message.",
-  },
-  {
-    name: "giving-options",
-    label: "Online and text giving options",
-    markup: givingOptions,
-    css: "components/cards.css",
-    native:
-      "Use two native Squarespace Button Blocks for the secure online giving link and text message option so staff can edit the destinations. Keep the number 833-756-0325 visible on the text button.",
-  },
-  {
-    name: "location-contact",
-    label: "Location and contact",
-    markup: locationBlock,
-    css: "components/location.css",
-    native: "Native address, map, and contact blocks are easier for staff to maintain.",
-  },
-  {
-    name: "frequently-asked-questions",
-    label: "Frequently asked questions",
-    markup: faqSection,
-    css: "components/faq.css",
-    native: "Use native accordion blocks if available in the selected Squarespace template.",
-  },
-  {
-    name: "form-introduction",
-    label: "Form introduction",
-    markup: formIntro,
-    css: "components/form.css",
-    native:
-      "Add a Squarespace Form Block immediately below this introduction. Local demo forms are not exported and do not send data.",
-  },
-  {
-    name: "site-footer",
-    label: "Site footer",
-    markup: footer,
-    css: "components/footer.css",
-    native: "Use native footer navigation and text blocks for editable contact information.",
-  },
-];

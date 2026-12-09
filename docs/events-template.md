@@ -12,9 +12,3 @@ The Events page and homepage cards use the event data in `src/data/events.js`. E
 6. Open `/pages/event-detail.html?event=community-supper`. The listing card is generated from the same object, including the event date and past/upcoming label.
 
 The existing three records are examples taken from the event posters already in the project. Their dates have passed; replace or archive them as new gatherings are confirmed.
-
-## Squarespace
-
-Create one Squarespace page per event, using the event slug for the page URL (for example, `/events/community-supper`). Add a Code Block with `squarespace/code-blocks/event-detail.html`, replace its sample text and poster URL, and paste `squarespace/custom-css/event-detail.css` into Custom CSS. Remove the Register/RSVP or directions link when the event does not use it. The exported event-card links use `/events/<slug>` paths, so create pages with the matching slugs before publishing those cards.
-
-A native Squarespace Events collection is also suitable when you want Squarespace to manage the event calendar and date-based archives. The custom detail block is useful when each event needs the same designed layout with manually entered details.

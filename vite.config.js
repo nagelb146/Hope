@@ -1,4 +1,5 @@
 import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
 import { allPages } from "./src/pages/content.js";
 
@@ -9,6 +10,7 @@ const pageEntries = [
 ];
 
 export default defineConfig({
+  plugins: [react()],
   base: process.env.BASE_PATH || "/",
   publicDir: "src/assets",
   build: {

@@ -24,12 +24,17 @@ import "./header-injection.js";
 import "./event-carousel.js";
 import "./hero-background-video.js";
 
+import { createElement } from "react";
+import { createRoot } from "react-dom/client";
+import { flushSync } from "react-dom";
+import { SiteMarkup } from "../components/react-components.jsx";
 import { renderSite } from "../components/site.js";
 import { prefixRootUrls, stripSiteBase } from "../components/html.js";
 import { getEventBySlug } from "../data/events.js";
 import { allPages, pageContent } from "../pages/content.js";
 
 const root = document.querySelector("#app");
+const reactRoot = root ? createRoot(root) : null;
 const homeDescription =
   "Hope Community Church in Elyria, Ohio. Find service times, plan a visit, and connect with the community.";
 let announcementDismissed = false;
@@ -48,14 +53,18 @@ function pageFromPath(pathname) {
 }
 
 function renderRoute(url, { scrollToTop = true, focusMain = false } = {}) {
-  if (!root) return false;
+  if (!root || !reactRoot) return false;
   const page = pageFromPath(url.pathname);
   if (!page) return false;
 
   const eventSlug = url.searchParams.get("event");
   const event = page === "event-detail" ? getEventBySlug(eventSlug) : null;
   window.HopeEventCarousel?.destroy?.();
-  root.innerHTML = prefixRootUrls(renderSite(page, { eventSlug }));
+  flushSync(() => {
+    reactRoot.render(
+      createElement(SiteMarkup, { html: prefixRootUrls(renderSite(page, { eventSlug })) }),
+    );
+  });
   renderedRoute = routeKey(url);
   if (announcementDismissed) root.querySelector(".hope-announcement")?.remove();
   document.body.dataset.page = page;
@@ -71,7 +80,8 @@ function renderRoute(url, { scrollToTop = true, focusMain = false } = {}) {
   if (description) {
     description.setAttribute(
       "content",
-      event?.description || (page === "home" ? homeDescription : pageContent[page]?.intro || homeDescription),
+      event?.description ||
+        (page === "home" ? homeDescription : pageContent[page]?.intro || homeDescription),
     );
   }
 
@@ -132,7 +142,11 @@ document.addEventListener("click", (event) => {
 
   const url = new URL(link.href, window.location.href);
   if (url.origin !== window.location.origin) return;
-  if (url.hash && url.pathname === window.location.pathname && url.search === window.location.search) {
+  if (
+    url.hash &&
+    url.pathname === window.location.pathname &&
+    url.search === window.location.search
+  ) {
     return;
   }
   const destination = pageFromPath(url.pathname);

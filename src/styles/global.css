@@ -35,6 +35,10 @@ textarea {
   font-family: var(--hope-font);
 }
 
+.hope-react-shell {
+  display: contents;
+}
+
 button,
 a,
 input,

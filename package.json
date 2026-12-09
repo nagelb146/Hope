@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Local vanilla HTML, CSS, and JavaScript preview with Squarespace-ready components.",
+  "description": "Hope Community Church website built with React and Vite.",
   "scripts": {
     "predev": "node scripts/update-youtube-services.mjs",
     "dev": "vite --host 127.0.0.1",
@@ -11,14 +11,18 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "playwright test",
-    "format": "prettier --write index.html package.json .prettierrc.json vite.config.js playwright.config.js README.md \"src/**/*.{css,js,json,md,html}\" \"pages/**/*.html\" \"tests/**/*.js\" \"scripts/**/*.mjs\" \"docs/**/*.md\" \"squarespace/**/*.{css,js,json,html,md}\"",
-    "update:youtube": "node scripts/update-youtube-services.mjs",
-    "export:squarespace": "node scripts/update-youtube-services.mjs && node scripts/export-squarespace.mjs"
+    "format": "prettier --write index.html package.json .prettierrc.json vite.config.js playwright.config.js README.md \"src/**/*.{css,js,jsx,json,md,html}\" \"pages/**/*.html\" \"tests/**/*.js\" \"scripts/**/*.mjs\" \"docs/**/*.md\"",
+    "update:youtube": "node scripts/update-youtube-services.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.65.2",
+    "@vitejs/plugin-react": "^6.3.1",
     "prettier": "3.10.2",
     "vite": "8.4.1"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }

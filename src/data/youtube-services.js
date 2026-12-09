@@ -1,6 +1,6 @@
 export const latestServiceVideos = {
   "channelId": "UCFZLA6Sf4hAKjO7BL8ZrxNQ",
-  "refreshedAt": "2026-12-09T04:13:06.898Z",
+  "refreshedAt": "2026-12-09T18:43:18.177Z",
   "contemporary": {
     "title": "Hope Community Church Elyria | 9:45 AM Service | November 15th, 2026",
     "videoId": "7Qxqpovq6RM",
