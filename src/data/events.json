@@ -43,5 +43,12 @@
     "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdRE3LMzi2HlVR4_RieCT7KnklKOvBbfp1fQU3Bxch-Np426Q/viewform",
     "slug": "the-chosen-s6e1-pre-screening",
     "imageShape": "standard"
+  },
+  {
+    "title": "test",
+    "startsAt": "2026-12-18T21:45",
+    "description": "test",
+    "image": "/images/community-service-banner.jpg",
+    "location": "church"
   }
 ]
